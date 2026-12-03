@@ -1,16 +1,16 @@
-# <p align="center"><img src="assets/logos/horizontal-light.png" alt="Why This Word Logo" width="480"/></p>
+# <p align="center"><img src="assets/logos/brand-horizontal-light.svg" alt="Why This Word Logo" width="480"/></p>
 
 <p align="center">
-  <strong>A Contrastive-Semantics Reader for the Greek New Testament</strong>
+  <strong>A Contrastive-Semantics Reader for the Greek and Hebrew Bible</strong>
 </p>
 
 <p align="center">
-  <img src="assets/logos/icon-rounded-light.png" alt="Why This Word App Icon" width="96"/>
+  <img src="assets/logos/brand-icon-rounded-light.svg" alt="Why This Word App Icon" width="96"/>
 </p>
 
 ---
 
-**Why This Word** is a quiet, scholarly reading companion for the Greek New Testament. Instead of offering direct interlinear decoding or dogmatic commentary, it is built around a single question: **Why did the author choose this word, and not a nearby alternative?**
+**Why This Word** is a quiet, scholarly reading companion for the Bible in its original languages. Instead of offering direct interlinear decoding or dogmatic commentary, it is built around a single question: **Why did the author choose this word, and not a nearby alternative?**
 
 By surface-level parsing, Koine Greek synonyms often overlap. This tool helps students, seminarians, and pastors explore the precise theological and rhetorical nuances that tilt in or out when a different term is swapped in.
 
@@ -20,15 +20,15 @@ By surface-level parsing, Koine Greek synonyms often overlap. This tool helps st
 
 Here is the dark/light responsive branding assets available in the repository:
 
-|                             Light Mode Brand Logo                             |                            Dark Mode Brand Logo                             |
-| :---------------------------------------------------------------------------: | :-------------------------------------------------------------------------: |
-| <img src="assets/logos/primary-light.png" alt="Main Logo Light" width="240"/> | <img src="assets/logos/primary-dark.png" alt="Main Logo Dark" width="240"/> |
+|                                Light Mode Brand Logo                                |                               Dark Mode Brand Logo                                |
+| :---------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
+| <img src="assets/logos/brand-primary-light.svg" alt="Main Logo Light" width="240"/> | <img src="assets/logos/brand-primary-dark.svg" alt="Main Logo Dark" width="240"/> |
 
 ---
 
 ## ✨ Features
 
-- **Interactive Greek Reader:** Click any Koine Greek word to open its detailed linguistic, morphological, and semantic profile.
+- **Interactive Reader:** Click any Greek or Hebrew word to open its detailed linguistic, morphological, and semantic profile. Hebrew renders right-to-left with Hebrew typography.
 - **Semantic Neighbors:** Curated lists of nearby terms with defined overlaps and distinctions in typical usage.
 - **Contrastive Analysis ("What Changes?"):** Academically hedged, comparative notes detailing what shade of meaning shifts if a synonym stood in place of the author's choice.
 - **Deep Linkable Routing:** Fully synchronized URL state via TanStack Router search parameters (`?w=token-id`). Sharing a URL shares the exact selected word view.
@@ -77,7 +77,7 @@ bun dev
 # or: npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application in the browser.
+Open [http://localhost:8080](http://localhost:8080) to view the application in the browser (`@lovable.dev/vite-tanstack-config` pins the dev port to 8080).
 
 ### 4. Build for Production
 
@@ -87,6 +87,12 @@ To build the application for deployment on Cloudflare Pages:
 bun run build
 # or: npm run build
 ```
+
+### Troubleshooting
+
+- **`bun dev` fails with `TypeError: z.function(...).returns is not a function`** — `@tanstack/router-generator` (pulled in by TanStack Start/Router) is zod 3 code. Do not add a blanket `"overrides": { "zod": ... }` to `package.json`: it forces zod 4 into that package and the Vite config fails to load. Packages resolve their own zod major; the app itself uses zod 4.
+- **TanStack Router/Start packages are pinned** (`react-router 1.170.42`, `router-plugin 1.168.43`, `react-start ~1.168.61`) because `react-start` depends on exact router versions — mismatched pins install duplicate `@tanstack/react-router` copies. The 1.168 Start line still supports the `.inputValidator()` calls in `src/lib/analysis/server-functions.ts` while providing the `createCsrfMiddleware()` used by `src/start.ts`. Bump these three together.
+- **The dev server runs on port 8080**, not 3000 — `@lovable.dev/vite-tanstack-config` pins that port.
 
 ---
 
@@ -102,12 +108,14 @@ bun run build
 │   │   ├── site-chrome.tsx # Headers and footers
 │   │   ├── verse-reader.tsx# Interactive text reader
 │   │   └── word-analysis-panel.tsx # Dictionary & contrastive side-panel
-│   ├── hooks/              # Custom hooks (theme management, search history)
+│   ├── hooks/              # Reader settings, recent passages, mobile detection
 │   ├── lib/
-│   │   └── corpus/         # Static scripture and lexicon mock datasets
+│   │   ├── analysis/       # Gemini calls, caching, server functions
+│   │   └── corpus/         # Scripture JSON, lexicon, curated analyses, search index
 │   ├── routes/             # TanStack Router page routing layout
 │   ├── styles.css          # Tailwind CSS v4 stylesheet
-│   ├── main.ts             # App client entrypoint
+│   ├── router.tsx          # Router construction
+│   ├── start.ts            # Start entry and CSRF middleware
 │   └── server.ts           # App server entrypoint (SSR)
 ├── scripts/                # Corpus ingestion, index building, and data validation
 ├── tsconfig.json           # TypeScript configuration
@@ -119,15 +127,11 @@ bun run build
 
 ## 🗺️ Roadmap & Future Development
 
-For a deep dive into how to extend this project beyond the static mock prototype phase, refer to:
-
-- [docs/roadmap.md](docs/roadmap.md) - Features a 5-phase transition plan covering real corpus ingestion (SBLGNT/MorphGNT), LLM-augmented semantic synthesis (Gemini/AI), comparative workspaces, and user study persistence features.
-
 All project documentation lives in [`docs/`](docs/):
 
-- [roadmap.md](docs/roadmap.md) - Phased feature roadmap.
-- [implementation-plan.md](docs/implementation-plan.md) - Detailed technical design for the remaining phases.
-- [ot-plan.md](docs/ot-plan.md) - Old Testament (Hebrew/Aramaic) expansion plan.
-- [onboarding.md](docs/onboarding.md) - Developer onboarding guide.
-- [project-brief.md](docs/project-brief.md) - Product brief, current state, and known bottlenecks.
-- [logo-improvement.md](docs/logo-improvement.md) - Outstanding branding and logo tasks.
+- [roadmap.md](docs/roadmap.md) - Phase status, product direction, and design standards.
+- [implementation-plan.md](docs/implementation-plan.md) - Technical plan for the remaining work.
+- [ot-plan.md](docs/ot-plan.md) - Old Testament data status and known gaps.
+- [onboarding.md](docs/onboarding.md) - Local setup, repository map, and first tasks.
+- [project-brief.md](docs/project-brief.md) - Product brief, current capabilities, and risks.
+- [logo-improvement.md](docs/logo-improvement.md) - Brand asset map and usage notes.

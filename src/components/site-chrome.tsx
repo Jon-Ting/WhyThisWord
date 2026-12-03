@@ -11,7 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import logoIcon from "../../assets/logos/icon-square-light.png";
+import logoIconLight from "../../assets/logos/brand-icon-square-light.svg";
+import logoIconDark from "../../assets/logos/brand-icon-square-dark.svg";
 
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -92,11 +93,21 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 min-w-0">
+        <Link
+          to="/"
+          aria-label="Why This Word home"
+          className="flex shrink-0 items-center gap-2.5 min-w-0"
+        >
           <img
-            src={logoIcon}
+            src={logoIconLight}
             alt="Why This Word logo"
-            className="h-7 w-7 shrink-0 object-contain"
+            className="h-7 w-7 shrink-0 object-contain dark:hidden"
+          />
+          <img
+            src={logoIconDark}
+            alt=""
+            aria-hidden="true"
+            className="hidden h-7 w-7 shrink-0 object-contain dark:block"
           />
           <span className="hidden whitespace-nowrap font-serif text-lg leading-none tracking-tight sm:inline">
             Why This Word

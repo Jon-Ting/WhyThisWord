@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Why This Word</title>
+  <style>
+    .background { fill: #f7f4ec; }
+    .initial { stroke: #162a3d; }
+    .question { stroke: #c89a47; fill: #c89a47; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #14283b; }
+      .initial { stroke: #f7f4ec; }
+      .question { stroke: #d5a955; fill: #d5a955; }
+    }
+  </style>
+  <rect class="background" width="128" height="128" rx="28" />
+  <g fill="none" class="initial" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M18 34h10l10 47 14-29 14 29 10-47h10" stroke-width="7" />
+  </g>
+  <path class="question" d="M86 46c0-8 6-13 14-13s13 5 13 12c0 7-4 11-9 15-5 4-7 8-7 14" fill="none" stroke-width="6" stroke-linecap="square" />
+  <circle class="question" cx="97" cy="91" r="3.8" />
+</svg>

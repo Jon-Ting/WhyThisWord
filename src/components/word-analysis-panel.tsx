@@ -5,7 +5,8 @@ import { getWordAnalysis } from "@/lib/corpus";
 import { useSettings } from "@/hooks/use-settings";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import logoIcon from "../../assets/logos/icon-rounded-light.png";
+import logoIconLight from "../../assets/logos/brand-icon-rounded-light.svg";
+import logoIconDark from "../../assets/logos/brand-icon-rounded-dark.svg";
 
 interface WordAnalysisPanelProps {
   token: CorpusToken | null;
@@ -494,9 +495,15 @@ function EmptyState({ onCollapse }: { onCollapse?: () => void }) {
         </button>
       )}
       <img
-        src={logoIcon}
+        src={logoIconLight}
         alt="Why This Word"
-        className="mb-4 h-12 w-12 object-contain opacity-25 dark:opacity-40"
+        className="mb-4 h-12 w-12 object-contain opacity-25 dark:hidden"
+      />
+      <img
+        src={logoIconDark}
+        alt=""
+        aria-hidden="true"
+        className="mb-4 hidden h-12 w-12 object-contain opacity-40 dark:block"
       />
       <h3 className="mt-2 font-serif text-lg text-foreground">Why this word?</h3>
       <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
