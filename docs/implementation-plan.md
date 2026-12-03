@@ -1,180 +1,54 @@
-# Unified Implementation Plan: Phases 2, 3, 4, 5 & OT Expansion
+# Implementation Plan — Remaining Work
 
-This document outlines the detailed architectural designs, code structures, and user experience enhancements for the remaining development stages of **Why This Word**, now including support for the Old Testament.
+This is the single engineering plan for what is left to build. Phase status and design standards live in [roadmap.md](./roadmap.md); Old Testament data gaps live in [ot-plan.md](./ot-plan.md). Phase 2 is kept only as a short record of what already exists, so it is not rebuilt.
 
----
+## Prerequisites
 
-## User Review Required
+- `GEMINI_API_KEY` in `.env` locally and as a secret in Cloudflare Pages.
+- KV namespace `WHY_THIS_WORD_CACHE` bound in `wrangler.jsonc`. With no binding, the cache layer writes `.cache/analyses/*.json` in development.
 
-> [!IMPORTANT]
-> **API Key & Database Setup (Phase 2)**:
->
-> - Set a `GEMINI_API_KEY` secret in your environment (for both local `.env` and Cloudflare Pages settings).
-> - Enable a Cloudflare KV Namespace named `WHY_THIS_WORD_CACHE` in your wrangler config. In development, the application will automatically write cache files locally under a `.cache/` folder to avoid cloud dependencies.
->
-> **Build-time Concordance Index (Phase 4)**:
->
-> - Running search queries across the entire 50MB parsed Greek New Testament on the client is inefficient. We propose generating a pre-compiled search index (`lemma-search-index.json`, ~1.5MB) during the application build phase. This allows instantaneous client-side searching of lemmas and concordance lookups without database overhead.
->
-> **Old Testament Expansion (Cross-Phase)**:
->
-> - We are expanding the scope to include the 39 books of the Old Testament. This requires Right-to-Left (RTL) rendering support, Hebrew/Aramaic morphology decoding, and generalized data schemas to handle both Greek and Hebrew tokens.
->
-> **Authentication Provider Choice (Phase 5)**:
->
-> - We propose establishing a modular auth interface (`src/lib/auth/index.ts`) that defaults to Firebase Auth but can easily switch to Supabase. Google Sign-In and Email Link logins will be enabled as defaults.
+## Phase 2 — LLM synthesis and schema generalization (shipped)
 
----
+- `src/lib/corpus/types.ts` — `CorpusToken`, `Language = "greek" | "hebrew" | "aramaic"`, `language` on `Verse` and `Passage`.
+- `src/lib/analysis/gemini.ts` — language-aware "Biblical Languages scholar" prompt, structured JSON output via a Gemini response schema.
+- `src/lib/analysis/cache.ts` — memory → KV → `.cache/analyses` fallback, keyed `analysis:{lemma}:{ref}`.
+- `src/lib/analysis/server-functions.ts` — `getSemanticAnalysisServer`, guarded by the CSRF middleware in `src/start.ts`.
+- `src/lib/corpus/index.ts` — `getWordAnalysis(lemma, context?: { ref; englishText; sourceText; language? }, options?: { disableAI? })`.
+- `src/components/word-analysis-panel.tsx` — receives the verse, passes context, shows a loading state, and gates AI calls on `use-settings`.
+- `src/lib/analysis/ai.ts` and `embeddings.ts` are unwired stubs that throw; remove them or wire them before adding new AI code paths.
 
-## Phase 2: LLM-Augmented Semantic Synthesis & Schema Generalization
+Remaining work: none.
 
-**Goal**: Dynamically generate contrastive semantics for words on-the-fly and cache the results, while generalizing types for multi-language support.
+## Phase 3 — Reader UX (partly shipped)
 
-### Proposed Changes
+Shipped: RTL direction per book language, Greek/Hebrew font switching in `verse-reader.tsx`, dotted underline for lemmas with curated analyses, selection synced to `?w=token-id`.
 
-#### [MODIFY] [types.ts](src/lib/corpus/types.ts)
+Remaining:
 
-- Generalize `GreekToken` to `CorpusToken`.
-- Add a `language` field to `Verse` and `Passage` (enum: `'greek' | 'hebrew'`).
-- Ensure `WordAnalysis` and `SemanticNeighbour` interfaces are flexible enough for Hebrew/Aramaic grammar and semantic domains.
+1. `src/components/reader-customizer.tsx` — floating panel with font-size control (CSS custom property), show/hide English, and an interlinear gloss toggle; persist through `use-settings` to `localStorage`.
+2. `src/lib/audio/pronunciation-synth.ts` — Erasmian and Modern Greek output plus rule-based Hebrew.
+3. `src/styles.css` — font-size variables and interlinear layout. The Hebrew stack is currently `"Noto Sans Hebrew", sans-serif`; adding SBL Hebrew requires a self-hosted file and licence review.
+4. Underline gap: `hasCuratedAnalysis()` reads only `src/lib/corpus/mock/analyses.ts`, while `listWordsWithComparisons()` also includes `src/lib/corpus/data/analyses-seed.json`. Point both at one source so seeded lemmas are underlined too.
 
-#### [MODIFY] [gemini.ts](src/lib/analysis/gemini.ts)
+## Phase 4 — Search and compare (partly shipped)
 
-- Update the AI prompt to dynamically adapt based on language (e.g., "Analyze this Hebrew word...").
-- Adjust the "Koine Greek tutor" persona to a broader "Biblical Languages Scholar."
-- Leverage the LLM to identify semantic neighbours for Hebrew words when curated domain mapping (like Louw-Nida) is unavailable.
+Shipped: `scripts/ingest-ot.ts`, `scripts/build-index.ts`, and the lemma browser in `src/routes/words.tsx`.
 
-#### [NEW] [cache.ts](src/lib/analysis/cache.ts)
+Remaining:
 
-- Implement a key-value caching layer. Cache keys will be structured as `analysis:{lemma}:{verseRef}` to ensure context specificity.
-- **Production Mode**: Check and utilize the bound Cloudflare KV (`WHY_THIS_WORD_CACHE`).
-- **Development Mode**: Write to local JSON files (`.cache/analyses/*.json`) under the project root, falling back to an in-memory `Map`.
+1. Wire `parseReference()` from `src/lib/corpus/index.ts` into the search input of `src/components/passage-picker.tsx`, which currently only browses dropdowns. Typed references link straight to the passage; lemma and gloss queries return concordance results.
+2. `src/components/compare-workspace.tsx` — two-lemma comparison matrix (meaning and overlap, lexical distinctions, frequency, concordance snippets) built on `listWordsWithComparisons()`.
+3. Index size: `lemma-search-index.json` is 12.9 MB, not the ~1.5 MB the original design assumed, so it cannot be loaded eagerly on the client. Split it into testament or first-letter chunks, or move lookups server-side. `byGloss` also holds no Hebrew because OT tokens have empty `glosses` (see [ot-plan.md](./ot-plan.md)).
 
-#### [NEW] [server-functions.ts](src/lib/analysis/server-functions.ts)
+## Phase 5 — Accounts and study features (not started)
 
-- Expose a TanStack Start server function `getSemanticAnalysisServer` that handles cache checks, calls the Gemini API when a cache miss occurs, stores the result, and returns it.
+1. `src/lib/auth/index.ts` — `useAuth()`, `signInWithGoogle()`, `signOutUser()` behind a thin provider interface so Firebase or Supabase stays swappable.
+2. `src/lib/auth/db-sync.ts` — schemas for bookmarks, vocabulary lists, highlights, and notes, keyed by token and reference and language-agnostic.
+3. `src/components/verse-reader.tsx` — token-range selection with an annotation popover that syncs to the account.
 
-#### [MODIFY] [index.ts](src/lib/corpus/index.ts)
+## Verification
 
-- Update `getWordAnalysis` to support passing verse context parameters:
-  ```typescript
-  export async function getWordAnalysis(
-    lemma: string,
-    context?: { ref: string; englishText: string; greekText: string },
-  ): Promise<WordAnalysis | undefined>;
-  ```
-
-#### [MODIFY] [word-analysis-panel.tsx](src/components/word-analysis-panel.tsx)
-
-- Add `verse: Verse | null` to the panel props.
-- Pass verse context to the updated `getWordAnalysis` function when loading data.
-- Display a dynamic visual loading indicator when an AI synthesis is being generated on-the-fly.
-
----
-
-## Phase 3: UI & UX Enhancements (RTL & Typography)
-
-**Goal**: Improve typography, visual markers, and customization for readers, with full support for Hebrew RTL rendering.
-
-### Proposed Changes
-
-#### [MODIFY] [verse-reader.tsx](src/components/verse-reader.tsx)
-
-- Integrate a caching status utility that checks if a word has a cached/curated entry.
-- Apply a subtle dotted underline using `--color-accent-scholar` for tokens with detailed comparisons.
-- **RTL Support**: Apply `dir="rtl"` and language-specific text alignment when rendering Old Testament passages.
-- **Dynamic Fonts**: Switch between `font-greek` and `font-hebrew` (e.g., SBL Hebrew) based on the book metadata.
-
-#### [NEW] [reader-customizer.tsx](src/components/reader-customizer.tsx)
-
-- Create a floating settings panel (or sidebar sheet) with premium glassmorphic styling.
-- **Settings Options**:
-  - **Font Size Adjuster**: Changes CSS custom properties for both Greek and Hebrew text.
-  - **Show/Hide English Toggle**: Interacts with local state to hide the English verse translation.
-  - **Interlinear Mode Toggle**: Renders English glosses directly below each token.
-- Persist customizations locally via `localStorage`.
-
-#### [MODIFY] [styles.css](src/styles.css)
-
-- Implement theme styles supporting the customizable font sizes and interlinear alignments.
-- Define `font-hebrew` stack with proper line-heights to accommodate Hebrew vowel points (niqqud).
-
-#### [NEW] [pronunciation-synth.ts](src/lib/audio/pronunciation-synth.ts)
-
-- Create an audio utility supporting pronunciation for both Greek and Hebrew.
-- **Greek**: Erasmian (client-side synthesis) and Modern Greek (Web Speech API).
-- **Hebrew**: Rule-based synthesis for biblical Hebrew pronunciation.
-
----
-
-## Phase 4: Hebrew Ingestion, Comparative Workspace & Search
-
-**Goal**: Provide workspaces for side-by-side analysis, complex queries, and a full OT corpus.
-
-### Proposed Changes
-
-#### [NEW] [ingest-ot.ts](scripts/ingest-ot.ts)
-
-- Implement a Hebrew/Aramaic ingestion pipeline using MorphHB (BHS) text.
-- Create a morphology decoder for Hebrew stems, aspects, and states.
-- Ingest a Hebrew Strong's Lexicon into the centralized `lexicon.json`.
-
-#### [NEW] [compare-workspace.tsx](src/components/compare-workspace.tsx)
-
-- Implement a comparison view where two arbitrary lemmas (Greek or Hebrew) can be selected.
-- Provide a detailed comparison matrix layout:
-  - Meaning & Overlaps
-  - Lexical distinctions
-  - Biblical Frequency comparisons
-  - Concordance snippet alignments
-
-#### [NEW] [build-index.ts](scripts/build-index.ts)
-
-- Create a build script that processes all 66 biblical books (NT + OT).
-- Build a precompiled static search index (`search-index.json`) mapping all lemmas to their counts and coordinates.
-
-#### [MODIFY] [passage-picker.tsx](src/components/passage-picker.tsx)
-
-- Update the input search filter using a smart parser:
-  - If searching for a scripture reference (e.g., "Genesis 1:1" or "John 3:16"), link directly to that passage.
-  - If searching for a Greek/Hebrew word or English gloss, display a concordance result list for the entire Bible.
-
----
-
-## Phase 5: Study Features & User Accounts
-
-**Goal**: Drive user retention through persistence features across both testaments.
-
-### Proposed Changes
-
-#### [NEW] [auth.ts](src/lib/auth/index.ts)
-
-- Implement a client auth state provider using Firebase Web Auth.
-- Expose hooks and utility methods: `useAuth()`, `signInWithGoogle()`, `signOutUser()`.
-
-#### [NEW] [db-sync.ts](src/lib/auth/db-sync.ts)
-
-- Define DB collection schemas for user-associated study items (Bookmarks, Vocab Lists, Highlights, Notes).
-- Ensure schemas are language-agnostic to support both Greek and Hebrew entries.
-
-#### [MODIFY] [verse-reader.tsx](src/components/verse-reader.tsx)
-
-- Allow users to click and select a range of tokens (Greek or Hebrew).
-- Render a highlighting context popover and sync custom annotations to the cloud.
-
----
-
-## Verification Plan
-
-### Automated Tests
-
-- Run `scripts/verify-analysis.ts` to test the Gemini prompt schema validation for both Greek and Hebrew.
-- Run the build script `scripts/build-index.ts` and verify that `search-index.json` covers all 66 books.
-- Verify RTL rendering logic via component unit tests.
-- Verify typescript builds: `bun run build`.
-
-### Manual Verification
-
-- Test customizer settings (font sizes, RTL alignment) across both Greek and Hebrew passages.
-- Perform concordance searches across both testaments to verify comprehensive results.
-- Verify that highlighting and note-taking work seamlessly for Hebrew tokens.
+- `bun run build` must pass. `bunx tsc --noEmit` covers `src/` only, because `tsconfig.json` excludes `scripts/`; run script changes explicitly.
+- `bun scripts/build-index.ts` regenerates the index; confirm it covers 66 books.
+- `bun scripts/verify-analysis.ts` runs the Greek-only analysis checks and has a live Gemini branch. It still passes `greekText` where the context expects `sourceText`; fix that while adding Hebrew cases.
+- Manual checks: customizer, RTL and interlinear rendering, concordance search, and the compare workspace at 390×844 and 1440×1200.

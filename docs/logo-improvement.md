@@ -1,27 +1,15 @@
-1. Fix dark-mode logo support everywhere
-   Only the home page ( index.tsx ) switches between primary-light.png and primary-dark.png . The header ( site-chrome.tsx ) hardcodes icon-square-light.png and the word-analysis empty state ( word-analysis-panel.tsx ) hardcodes icon-rounded-light.png . These should also respond to dark mode — e.g.:
-   // tsx
-   <img src={logoIconLight} className="h-6 w-6 dark:hidden" />
-   <img src={logoIconDark} className="hidden h-6 w-6 dark:block" />
-2. Replace PNGs with SVGs for crisp scaling
-   You have 9 PNG logo files. Switching to SVG would:
+# Brand asset map
 
-- Eliminate blurriness on retina displays (the header icon is only 24×24px, which is where PNG softness is most noticeable)
-- Allow CSS styling — you could use currentColor fills so a single SVG adapts to both light and dark themes, halving your asset count
-- Make the favicon scale perfectly across all device sizes
+The current identity uses a compact `W?` monogram and serif wordmark in deep navy, warm gold, and ivory. SVG is the source format so the artwork stays crisp at interface and display sizes.
 
-3. Reconsider the empty-state opacity
-   In word-analysis-panel.tsx , the empty-state logo is at opacity-25 (light) / opacity-40 (dark). At that level it reads as a smudge rather than an intentional design element. Consider opacity-60 – 70 so it still feels muted but actually registers as a logo.
-4. Unify the header branding
-   Right now the header manually pairs a 24px icon with the text "Why This Word". The horizontal-light.png / horizontal-dark.png assets exist but aren't used anywhere. Using the horizontal logo in the header would:
+| Asset                                                                       | Use                                                                |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `assets/logos/brand-primary-light.svg` / `brand-primary-dark.svg`           | Full primary logo with tagline; used on the home page.             |
+| `assets/logos/brand-horizontal-light.svg` / `brand-horizontal-dark.svg`     | Horizontal brand lockup for documentation and narrow placements.   |
+| `assets/logos/brand-mark-light.svg` / `brand-mark-dark.svg`                 | Transparent standalone monogram.                                   |
+| `assets/logos/brand-icon-square-light.svg` / `brand-icon-square-dark.svg`   | Square app icon; used in the site header.                          |
+| `assets/logos/brand-icon-rounded-light.svg` / `brand-icon-rounded-dark.svg` | Rounded icon; used in the word-analysis empty state.               |
+| `assets/logos/favicon.svg`                                                  | Theme-aware browser favicon, linked from the root route.           |
+| `public/favicon.ico`                                                        | Multi-size ICO fallback for browsers that do not use SVG favicons. |
 
-- Give you precise control over letter-spacing and lockup
-- Eliminate the tiny gap between icon and text ( gap-2.5 ) that can feel slightly off-kilter
-- Let the brand mark breathe at larger sizes
-
-5. Add a subtle hover state to the header logo link
-   The header logo is the primary way home, but it has no hover feedback. A very subtle scale ( hover:scale-[1.02] ) or opacity shift would signal interactivity.
-6. Use srcset or responsive sizes for the hero logo
-   On the home page, primary-light.png is rendered at h-20 (80px). If the source PNG is much larger, you're shipping unnecessary bytes. If it's exactly 80px, it'll be soft on 2× displays. Either export at 160px for retina, or better, switch to SVG.
-7. Consider a single dynamic favicon
-   You have favicon.png . An SVG favicon with media="(prefers-color-scheme: dark)" support would let the icon stay crisp and adapt to the user's system theme automatically.
+Light and dark assets are selected with the app's `dark` theme class. The standalone favicon artwork also responds to the browser's preferred color scheme. Existing PNG logo files remain in the repository but are no longer used by the app.

@@ -1,82 +1,29 @@
-# Implementation Plan: Old Testament Expansion
+# Old Testament Expansion — Data Status
 
-This plan outlines the steps required to expand the **WhyThisWord** application to support the Hebrew Bible (Old Testament). The goal is to maintain the current user experience—verse-by-verse reading with deep, contrastive word analysis—while adapting for the specific challenges of Hebrew and Aramaic.
+The Hebrew/Aramaic corpus is ingested. This page records what the pipeline produced and what still needs fixing; cross-cutting work is planned in [implementation-plan.md](./implementation-plan.md).
 
----
+## What shipped
 
-## Phase 1: Data Infrastructure & Schema Generalization
+- `scripts/ingest-ot.ts` parses MorphHB (BHS): Hebrew morphology decoding (stem, aspect, state, suffixes), rule-based transliteration with niqqud, Strong's enrichment, and Aramaic detection.
+- `src/lib/corpus/data/books.json` lists 39 OT books with testament and language metadata; `src/lib/corpus/data/ot/` holds 929 chapter files.
+- `src/lib/corpus/data/lexicon.json` includes Hebrew headwords (8,534 in Hebrew script, 7,903 with Strong's numbers).
+- `src/lib/corpus/types.ts` is language-agnostic, so the reader, analysis panel, and AI prompt handle Hebrew and Aramaic without special cases.
 
-**Goal:** Transition the codebase from Greek-specific types to language-agnostic structures.
+## Known data gaps
 
-1.  **Generalize Types (`src/lib/corpus/types.ts`):**
-    - Rename `GreekToken` to `CorpusToken`.
-    - Add a `language` field to `Verse` or `Passage` (enum: `'greek' | 'hebrew'`).
-    - Ensure `WordAnalysis` fields (like `morphSummary`) are flexible enough for Hebrew grammar.
-2.  **Update Metadata (`src/lib/corpus/data/books.json`):**
-    - Append the 39 Old Testament books.
-    - Add a `testament` or `language` property to each book entry to drive UI logic.
-3.  **Refactor Directory Structure:**
-    - Organize `src/lib/corpus/data/` if necessary (e.g., subfolders for `nt/` and `ot/`), or maintain flat files with naming conventions.
+1. **Empty glosses.** All 306,514 OT tokens have an empty `glosses` array, versus full coverage for the NT. This is why the search index has no Hebrew `byGloss` entries and why an OT interlinear cannot ship yet.
+2. **Missing English.** 180 OT verses render `[English translation missing]`, versus two in the NT.
+3. **Aramaic boundaries.** Daniel 2 parses as 46 Aramaic and 3 Hebrew verses; verify the split at 2:4b against the source.
+4. **Morphology wording.** Summaries are generated mechanically; review construct chains and poetry (Psalms, prophets) before presenting them as scholarship.
 
----
+## Remaining work
 
-## Phase 2: Hebrew Ingestion Pipeline
+- Populate `glosses` during ingestion, then rerun `bun scripts/build-index.ts` so `byGloss` covers Hebrew.
+- Backfill the 180 missing English verses.
+- Only then build the Hebrew interlinear and pronunciation features described in Phase 3 of the implementation plan.
 
-**Goal:** Build a robust script to ingest tagged Hebrew text and Strong's Lexicon.
+## Technical constraints
 
-1.  **Source Hebrew Corpus:**
-    - Integrate the [Open Scriptures Hebrew Bible (morphhb)](https://github.com/openscriptures/morphhb) (BHS text).
-    - Maintain compatibility with the existing `getBible API` for English WEB text.
-2.  **Implement Hebrew Morphology Decoder:**
-    - Create a new utility (similar to `expandMorph` in `ingest-corpus.js`) to decode Hebrew tags (e.g., `Hvpsma` -> Verb, Piel, Singular, Masculine, Absolute).
-    - Support Hebrew-specific concepts: Stems (Qal, Piel, etc.), States (Construct/Absolute), and Suffixes.
-3.  **Develop Hebrew Transliteration:**
-    - Implement a rule-based transliterator for Hebrew (handling niqqud, dagesh, and special consonants like Ayin/Aleph).
-4.  **Ingest Hebrew Lexicon:**
-    - Source and parse a Hebrew Strong's Lexicon (e.g., BDB-based) into `lexicon.json`.
-
----
-
-## Phase 3: RTL & UI Adaptations
-
-**Goal:** Ensure the reader renders Hebrew correctly and intuitively.
-
-1.  **RTL Support in `VerseReader`:**
-    - Detect book language from metadata.
-    - Apply `dir="rtl"` to the verse container for Hebrew text.
-    - Adjust typography: use `font-hebrew` (e.g., SBL Hebrew or Noto Sans Hebrew) with appropriate line-heights for vowel points.
-2.  **Component Refinement:**
-    - Ensure punctuation and token spacing are correctly handled for RTL text.
-    - Adjust the "Word Analysis" drawer to display Hebrew lemmas with proper alignment.
-
----
-
-## Phase 4: Semantic Analysis & AI Integration
-
-**Goal:** Adapt the AI analysis engine for Hebrew/Aramaic scholarship.
-
-1.  **Update AI Prompts (`src/lib/analysis/gemini.ts`):**
-    - Generalize the "Koine Greek seminary tutor" persona to a "Biblical Languages scholar."
-    - Dynamically switch instructions based on the language (e.g., "Analyze this Hebrew word...").
-2.  **Hebrew Semantic Domains:**
-    - Since Louw-Nida is NT-only, implement a fallback for the OT.
-    - Option A: Integrate a Hebrew semantic dictionary.
-    - Option B (Recommended): Leverage Gemini to identify "semantic neighbours" for Hebrew words directly if no curated domain mapping is available.
-
----
-
-## Phase 5: Verification & Launch
-
-**Goal:** Test the pipeline with sample books and verify accuracy.
-
-1.  **Pilot Ingestion:** Ingest **Genesis** and **Psalms** to test both narrative and poetic structures.
-2.  **Manual Verification:** Check morphology decoding and RTL rendering against standard tools (e.g., Blue Letter Bible).
-3.  **Full Ingestion:** Run the pipeline for all 39 OT books.
-
----
-
-## Technical Constraints & Considerations
-
-- **Aramaic Support:** Small portions of Daniel and Ezra are in Aramaic; the ingestion script must detect these sections (often tagged differently in `morphhb`).
-- **Bundle Size:** OT data is significantly larger than NT. Ensure dynamic imports in `src/lib/corpus/index.ts` are robust to handle the increased number of JSON chunks.
-- **Font Licensing:** Ensure SBL Hebrew or similar high-quality biblical fonts are properly bundled or linked.
+- **Aramaic:** Daniel 2:4b–7:28 and parts of Ezra are Aramaic, not Hebrew. Language is detected during ingestion; do not treat those books as uniformly Hebrew.
+- **Bundle size:** 929 OT chapter files load through dynamic imports in `src/lib/corpus/index.ts`; keep new data out of the eager path.
+- **Fonts:** the stack is `"Noto Sans Hebrew", sans-serif`. SBL Hebrew is not bundled; adding it needs licence review and a self-hosted font file.
