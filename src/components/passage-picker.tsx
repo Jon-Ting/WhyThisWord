@@ -22,14 +22,19 @@ function formatRelative(ts: number) {
   return `${d}d ago`;
 }
 
-export function PassagePicker() {
+export function PassagePicker({
+  activeRef,
+  onNavigate,
+}: {
+  activeRef?: string;
+  onNavigate?: () => void;
+}) {
   const location = useRouterState({ select: (s) => s.location });
   const navigate = useNavigate();
   const { recent } = useRecentPassages();
 
-  const handleGo = (targetUrl: string) => {
+  const handleGo = (targetRef: string) => {
     const currentRef = location.pathname.replace("/reader/", "");
-    const targetRef = targetUrl.replace("/reader/", "");
 
     console.log(`[PassagePicker] handleGo: current="${currentRef}" target="${targetRef}"`);
 
@@ -53,24 +58,27 @@ export function PassagePicker() {
         if (el) {
           console.log(`[PassagePicker] Scrolling to verse element: ${verseRef}`);
           el.scrollIntoView({ behavior: "smooth", block: "start" });
+          onNavigate?.();
           return;
         }
         console.warn(`[PassagePicker] Verse element not found: ${verseRef}`);
       }
       // No specific verse or element not found — scroll to top
       window.scrollTo({ top: 0, behavior: "smooth" });
+      onNavigate?.();
       return;
     }
 
-    console.log(`[PassagePicker] Navigating to: ${targetUrl}`);
+    console.log(`[PassagePicker] Navigating to: ${targetRef}`);
     // Different chapter or cross-chapter — navigate normally
-    navigate({ to: targetUrl as never });
+    navigate({ to: "/reader/$ref", params: { ref: targetRef } });
+    onNavigate?.();
   };
 
   return (
     <div>
       <div className="my-6">
-        <BcvSelector onGo={handleGo} />
+        <BcvSelector onGo={handleGo} initialRef={activeRef} />
       </div>
 
       <nav aria-label="Recent passages" className="space-y-1">
@@ -85,12 +93,12 @@ export function PassagePicker() {
           </p>
         ) : (
           recent.map((r) => {
-            const to = `/reader/${r.id}`;
-            const active = location.pathname === to;
+            const active = location.pathname === `/reader/${r.id}`;
             return (
               <Link
                 key={`${r.id}-${r.visitedAt}`}
-                to={to}
+                to="/reader/$ref"
+                params={{ ref: r.id }}
                 className={cn(
                   "block rounded-md border border-transparent px-3 py-2 text-sm transition-colors",
                   active

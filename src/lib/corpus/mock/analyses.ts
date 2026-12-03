@@ -1,10 +1,12 @@
 import type { WordAnalysis } from "../types";
 
+type CuratedWordAnalysis = Omit<WordAnalysis, "provenance">;
+
 // Curated mock analyses. Tone: hedged, comparative, never dogmatic.
 // Phrases to favour: "may suggest", "can imply", "often associated with",
 // "possibly emphasises". Avoid: "the author definitely meant", overclaims.
 
-export const analyses: Record<string, WordAnalysis> = {
+export const analyses: Record<string, CuratedWordAnalysis> = {
   λόγος: {
     lemma: "λόγος",
     translit: "logos",

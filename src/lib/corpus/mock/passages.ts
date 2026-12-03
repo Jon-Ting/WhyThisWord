@@ -1,8 +1,26 @@
-import type { Passage } from "../types";
+import type { Passage, PassageSources } from "../types";
 
 // Token IDs follow the convention `{passageId}-{verseIdx}-{tokenIdx}`.
 // Greek text is mock/simplified for prototype purposes — when wiring SBLGNT
 // later, this mock module is the only file that needs to be replaced.
+
+// Every mock passage here is Greek; the loader supplies the same metadata for
+// ingested chapters, so keep the two descriptions in step.
+const greekSources: PassageSources = {
+  original: {
+    label: "SBLGNT / MorphGNT",
+    source: "MorphGNT SBLGNT ingestion script",
+    licence: "Repository licence verification pending",
+    verification: "pending",
+  },
+  english: {
+    label: "WEB via getBible",
+    source: "getBible API in scripts/ingest-corpus.js",
+    licence:
+      "World English Bible public-domain status via upstream provider; verify before publication",
+    verification: "pending",
+  },
+};
 
 export const passages: Passage[] = [
   {
@@ -10,6 +28,7 @@ export const passages: Passage[] = [
     ref: "John 1:1",
     title: "The Word",
     description: "Prologue of John's Gospel — λόγος, ἀρχή, πρός, θεός.",
+    sources: greekSources,
     verses: [
       {
         ref: "John 1:1",
@@ -164,6 +183,7 @@ export const passages: Passage[] = [
     ref: "John 21:15–17",
     title: "Do you love me?",
     description: "The famous ἀγαπάω / φιλέω exchange between Jesus and Peter.",
+    sources: greekSources,
     verses: [
       {
         ref: "John 21:15",
@@ -246,6 +266,7 @@ export const passages: Passage[] = [
     ref: "Romans 3:21–26",
     title: "Righteousness apart from law",
     description: "Dense Pauline vocabulary: δικαιοσύνη, πίστις, ἱλαστήριον, ἀπολύτρωσις.",
+    sources: greekSources,
     verses: [
       {
         ref: "Romans 3:22",
@@ -317,6 +338,7 @@ export const passages: Passage[] = [
     ref: "Ephesians 2:8–9",
     title: "By grace through faith",
     description: "χάρις and πίστις, with the contested ἔργον.",
+    sources: greekSources,
     verses: [
       {
         ref: "Ephesians 2:8",
@@ -397,6 +419,7 @@ export const passages: Passage[] = [
     ref: "Matthew 5:3",
     title: "Blessed are the poor in spirit",
     description: "μακάριος and πτωχός — beatitude vocabulary.",
+    sources: greekSources,
     verses: [
       {
         ref: "Matthew 5:3",

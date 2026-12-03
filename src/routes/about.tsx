@@ -52,15 +52,27 @@ function About() {
               hedged, comparative, never certain about the author's mind.
             </li>
           </ul>
-          <h2 className="pt-4 font-serif text-2xl text-foreground">Prototype scope</h2>
+          <h2 className="pt-4 font-serif text-2xl text-foreground">Data sources and limits</h2>
           <p>
-            This is a work in progress. The data layer is modular: real sources such as SBLGNT,
-            MorphGNT, Strong's, and AI-generated explanations can later be plugged in behind the
-            same component surface.
+            The original-language corpus is ingested from MorphGNT/SBLGNT for Greek and Open
+            Scriptures MorphHB for Hebrew and Aramaic. English text is ingested from the getBible
+            WEB API.
+          </p>
+          <p>
+            Lexicon fallbacks are derived from the Strong's dataset fetched from the Mormon
+            Documentation Project; Louw-Nida domains suggest nearby Greek terms where available.
+            Curated comparisons are maintained in Why This Word&apos;s project dataset.
+          </p>
+          <p>
+            AI synthesis is optional, may be cached, and can contain errors. It is offered as a
+            cautious study aid rather than a settled claim about authorial intent. The repository
+            does not yet record complete upstream licence metadata; that must be resolved before
+            public distribution.
           </p>
           <div className="pt-4">
             <Link
-              to="/reader/john-1"
+              to="/reader/$ref"
+              params={{ ref: "john-1" }}
               className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               Open the reader →

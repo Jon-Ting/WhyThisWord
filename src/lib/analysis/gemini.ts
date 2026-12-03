@@ -1,6 +1,8 @@
 import type { WordAnalysis } from "../corpus/types";
 import { findNeighboursByLemma } from "../corpus/louw-nida";
 
+type GeneratedWordAnalysis = Omit<WordAnalysis, "provenance">;
+
 function getEnvVar(key: string): string | undefined {
   if (typeof process !== "undefined" && process.env && process.env[key]) {
     return process.env[key];
@@ -24,7 +26,7 @@ export async function fetchSemanticAnalysis(
   englishText: string,
   sourceText: string,
   language: string = "greek",
-): Promise<WordAnalysis> {
+): Promise<GeneratedWordAnalysis> {
   const isHebrew = language === "hebrew" || language === "aramaic";
 
   // 0. Pre-identify semantic neighbours
@@ -202,5 +204,5 @@ Return a JSON object matching the following structure:
   }
 
   console.log(`\x1b[32m[Gemini] Response received successfully\x1b[0m`);
-  return JSON.parse(text) as WordAnalysis;
+  return JSON.parse(text) as GeneratedWordAnalysis;
 }

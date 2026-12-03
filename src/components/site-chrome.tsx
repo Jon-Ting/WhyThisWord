@@ -1,7 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Moon, Sun, Sparkles } from "lucide-react";
+import { BookOpen, Home, Info, Languages, Menu, Moon, Sparkles, Sun } from "lucide-react";
 import { useSettings } from "@/hooks/use-settings";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import logoIcon from "../../assets/logos/icon-square-light.png";
 
 function ThemeToggle() {
@@ -47,7 +56,11 @@ function AISynthesisToggle() {
         console.log(`[AI] Synthesis toggled ${next ? "ON" : "OFF"}`);
         updateSettings({ aiSynthesisEnabled: next });
       }}
-      title={aiSynthesisEnabled ? "Disable AI Synthesis" : "Enable AI Synthesis"}
+      aria-label={
+        aiSynthesisEnabled ? "Disable AI-generated analysis" : "Enable AI-generated analysis"
+      }
+      aria-pressed={aiSynthesisEnabled}
+      title={aiSynthesisEnabled ? "Disable AI-generated analysis" : "Enable AI-generated analysis"}
       className={
         "inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors " +
         (aiSynthesisEnabled
@@ -62,14 +75,15 @@ function AISynthesisToggle() {
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const navItem = (to: string, label: string) => (
+  const navItem = (to: string, label: string, className = "") => (
     <Link
       to={to}
       className={
         "text-sm transition-colors " +
         (pathname === to || (to !== "/" && pathname.startsWith(to))
           ? "text-foreground"
-          : "text-muted-foreground hover:text-foreground")
+          : "text-muted-foreground hover:text-foreground") +
+        (className ? ` ${className}` : "")
       }
     >
       {label}
@@ -77,22 +91,114 @@ export function SiteHeader() {
   );
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoIcon} alt="Why This Word logo" className="h-6 w-6 object-contain" />
-          <span className="font-serif text-lg leading-none tracking-tight">Why This Word</span>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5 min-w-0">
+          <img
+            src={logoIcon}
+            alt="Why This Word logo"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
+          <span className="hidden whitespace-nowrap font-serif text-lg leading-none tracking-tight sm:inline">
+            Why This Word
+          </span>
         </Link>
-        <nav className="flex items-center gap-6">
+        <nav className="hidden items-center gap-6 md:flex">
           {navItem("/", "Home")}
           {navItem("/reader/john-1", "Reader")}
+          {navItem("/words", "Words")}
           {navItem("/about", "About")}
           <div className="flex items-center gap-2 border-l border-border/50 pl-6">
             <AISynthesisToggle />
             <ThemeToggle />
           </div>
         </nav>
+        <div className="flex min-w-0 items-center gap-2 md:hidden">
+          {navItem("/reader/john-1", "Reader", "whitespace-nowrap font-medium")}
+          <MobileMenu pathname={pathname} />
+        </div>
       </div>
     </header>
+  );
+}
+
+function MobileMenu({ pathname }: { pathname: string }) {
+  const { aiSynthesisEnabled, updateSettings } = useSettings();
+  const linkClass = "flex w-full items-center gap-2";
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Open navigation and settings"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        >
+          <Menu className="h-4 w-4" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuLabel>Navigation</DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link to="/" className={linkClass} aria-current={pathname === "/" ? "page" : undefined}>
+            <Home className="h-4 w-4" />
+            Home
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link
+            to="/reader/$ref"
+            params={{ ref: "john-1" }}
+            className={linkClass}
+            aria-current={pathname.startsWith("/reader") ? "page" : undefined}
+          >
+            <BookOpen className="h-4 w-4" />
+            Reader
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link
+            to="/words"
+            className={linkClass}
+            aria-current={pathname === "/words" ? "page" : undefined}
+          >
+            <Languages className="h-4 w-4" />
+            Words
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link
+            to="/about"
+            className={linkClass}
+            aria-current={pathname === "/about" ? "page" : undefined}
+          >
+            <Info className="h-4 w-4" />
+            About
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Settings</DropdownMenuLabel>
+        <DropdownMenuCheckboxItem
+          checked={aiSynthesisEnabled}
+          onCheckedChange={(checked) => updateSettings({ aiSynthesisEnabled: checked })}
+          aria-label={
+            aiSynthesisEnabled ? "Disable AI-generated analysis" : "Enable AI-generated analysis"
+          }
+        >
+          <span className="flex flex-col gap-0.5">
+            <span className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4" />
+              AI-generated analysis
+            </span>
+            <span className="text-xs leading-snug text-muted-foreground">
+              Sends uncached comparisons to the configured AI service.
+            </span>
+          </span>
+        </DropdownMenuCheckboxItem>
+        <div className="px-2 py-1.5">
+          <ThemeToggle />
+        </div>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

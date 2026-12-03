@@ -29,8 +29,8 @@
           "id": "joel-1-1-2",
           "surface": "אֲשֶׁ֣ר",
           "lemma": "אֲשֶׁר",
-          "translit": "'sher",
-          "morph": "Particle",
+          "translit": "'asher",
+          "morph": "Particle relative",
           "glosses": [],
           "strongs": "H834"
         },
@@ -39,7 +39,7 @@
           "surface": "הָיָ֔ה",
           "lemma": "הָיָה",
           "translit": "hayah",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H1961"
         },
@@ -91,7 +91,7 @@
           "surface": "שִׁמְעוּ",
           "lemma": "שָׁמַע",
           "translit": "shime`v",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H8085"
         },
@@ -100,7 +100,7 @@
           "surface": "זֹאת֙",
           "lemma": "זֹאת",
           "translit": "zo't",
-          "morph": "Pronoun dual feminine singular",
+          "morph": "Pronoun demonstrative",
           "glosses": [],
           "strongs": "H2063"
         },
@@ -109,7 +109,7 @@
           "surface": "הַזְּקֵנִ֔ים",
           "lemma": "זָקֵן",
           "translit": "hazeqeniym",
-          "morph": "Particle dual + Adjective",
+          "morph": "Particle definite article + Adjective adjective masculine plural absolute",
           "glosses": [],
           "strongs": "H2205"
         },
@@ -117,8 +117,8 @@
           "id": "joel-1-2-3",
           "surface": "וְהַֽאֲזִ֔ינוּ",
           "lemma": "אָזַן",
-          "translit": "veha'ziynv",
-          "morph": "Conjunction + Verb Hiphil Weqatal 2nd masculine plural",
+          "translit": "veha'aziynv",
+          "morph": "Conjunction + Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H238"
         },
@@ -136,7 +136,7 @@
           "surface": "יוֹשְׁבֵ֣י",
           "lemma": "יָשַׁב",
           "translit": "yvoshebey",
-          "morph": "Verb Qal Passive Participle",
+          "morph": "Verb Qal participle active masculine plural construct",
           "glosses": [],
           "strongs": "H3427"
         },
@@ -145,7 +145,7 @@
           "surface": "הָאָ֑רֶץ",
           "lemma": "אֶרֶץ",
           "translit": "ha'arets",
-          "morph": "Particle dual + Noun common singular absolute",
+          "morph": "Particle definite article + Noun common both singular absolute",
           "glosses": [],
           "strongs": "H776"
         },
@@ -154,7 +154,7 @@
           "surface": "הֶהָ֤יְתָה",
           "lemma": "הָיָה",
           "translit": "hehayetah",
-          "morph": "Particle + Verb Qal Participle 3rd feminine singular",
+          "morph": "Particle interrogative + Verb Qal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H1961"
         },
@@ -163,7 +163,7 @@
           "surface": "זֹּאת֙",
           "lemma": "זֹאת",
           "translit": "zo't",
-          "morph": "Pronoun dual feminine singular",
+          "morph": "Pronoun demonstrative",
           "glosses": [],
           "strongs": "H2063"
         },
@@ -172,7 +172,7 @@
           "surface": "בִּֽימֵיכֶ֔ם",
           "lemma": "יוֹם",
           "translit": "biymeykem",
-          "morph": "Preposition + Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "morph": "Preposition + Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H3117"
         },
@@ -198,8 +198,8 @@
           "id": "joel-1-2-12",
           "surface": "אֲבֹֽתֵיכֶֽם",
           "lemma": "אָב",
-          "translit": "'boteykem",
-          "morph": "Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "translit": "'aboteykem",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H1"
         }
@@ -215,7 +215,7 @@
           "surface": "עָלֶ֖יהָ",
           "lemma": "עַל",
           "translit": "`aleyha",
-          "morph": "Preposition + Suffix plural 3rd feminine singular",
+          "morph": "Preposition + Suffix pronominal 3rd person feminine singular",
           "glosses": [],
           "strongs": "H5921"
         },
@@ -224,7 +224,7 @@
           "surface": "לִבְנֵיכֶ֣ם",
           "lemma": "בֵּן",
           "translit": "libeneykem",
-          "morph": "Preposition + Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "morph": "Preposition + Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H1121"
         },
@@ -233,7 +233,7 @@
           "surface": "סַפֵּ֑רוּ",
           "lemma": "סָפַר",
           "translit": "saperv",
-          "morph": "Verb Piel Weqatal 2nd masculine plural",
+          "morph": "Verb Piel imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H5608"
         },
@@ -242,7 +242,7 @@
           "surface": "וּבְנֵיכֶם֙",
           "lemma": "בֵּן",
           "translit": "vbeneykem",
-          "morph": "Conjunction + Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "morph": "Conjunction + Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H1121"
         },
@@ -251,7 +251,7 @@
           "surface": "לִבְנֵיהֶ֔ם",
           "lemma": "בֵּן",
           "translit": "libeneyhem",
-          "morph": "Preposition + Noun common masculine plural construct + Suffix plural 3rd masculine",
+          "morph": "Preposition + Noun common masculine plural construct + Suffix pronominal 3rd person masculine plural",
           "glosses": [],
           "strongs": "H1121"
         },
@@ -260,7 +260,7 @@
           "surface": "וּבְנֵיהֶ֖ם",
           "lemma": "בֵּן",
           "translit": "vbeneyhem",
-          "morph": "Conjunction + Noun common masculine plural construct + Suffix plural 3rd masculine",
+          "morph": "Conjunction + Noun common masculine plural construct + Suffix pronominal 3rd person masculine plural",
           "glosses": [],
           "strongs": "H1121"
         },
@@ -278,7 +278,7 @@
           "surface": "אַחֵֽר",
           "lemma": "אַחֵר",
           "translit": "'acher",
-          "morph": "Adjective",
+          "morph": "Adjective adjective masculine singular absolute",
           "glosses": [],
           "strongs": "H312"
         }
@@ -303,7 +303,7 @@
           "surface": "הַגָּזָם֙",
           "lemma": "גָּזָם",
           "translit": "hagazam",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H1501"
         },
@@ -312,7 +312,7 @@
           "surface": "אָכַ֣ל",
           "lemma": "אָכַל",
           "translit": "'akal",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H398"
         },
@@ -321,7 +321,7 @@
           "surface": "הָֽאַרְבֶּ֔ה",
           "lemma": "אַרְבֶּה",
           "translit": "ha'arebeh",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H697"
         },
@@ -339,7 +339,7 @@
           "surface": "הָאַרְבֶּ֖ה",
           "lemma": "אַרְבֶּה",
           "translit": "ha'arebeh",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H697"
         },
@@ -348,7 +348,7 @@
           "surface": "אָכַ֣ל",
           "lemma": "אָכַל",
           "translit": "'akal",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H398"
         },
@@ -357,7 +357,7 @@
           "surface": "הַיָּ֑לֶק",
           "lemma": "יֶלֶק",
           "translit": "hayaleq",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H3218"
         },
@@ -375,7 +375,7 @@
           "surface": "הַיֶּ֔לֶק",
           "lemma": "יֶלֶק",
           "translit": "hayeleq",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H3218"
         },
@@ -384,7 +384,7 @@
           "surface": "אָכַ֖ל",
           "lemma": "אָכַל",
           "translit": "'akal",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H398"
         },
@@ -393,7 +393,7 @@
           "surface": "הֶחָסִֽיל",
           "lemma": "חָסִיל",
           "translit": "hechasiyl",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H2625"
         }
@@ -409,7 +409,7 @@
           "surface": "הָקִ֤יצוּ",
           "lemma": "קוּץ",
           "translit": "haqiytsv",
-          "morph": "Verb Hiphil Weqatal 2nd masculine plural",
+          "morph": "Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H6974"
         },
@@ -418,7 +418,7 @@
           "surface": "שִׁכּוֹרִים֙",
           "lemma": "שִׁכּוֹר",
           "translit": "shikvoriym",
-          "morph": "Adjective",
+          "morph": "Adjective adjective masculine plural absolute",
           "glosses": [],
           "strongs": "H7910"
         },
@@ -427,7 +427,7 @@
           "surface": "וּבְכ֔וּ",
           "lemma": "בָּכָה",
           "translit": "vbekv",
-          "morph": "Conjunction + Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Conjunction + Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H1058"
         },
@@ -436,7 +436,7 @@
           "surface": "וְהֵילִ֖לוּ",
           "lemma": "יָלַל",
           "translit": "veheylilv",
-          "morph": "Conjunction + Verb Hiphil Weqatal 2nd masculine plural",
+          "morph": "Conjunction + Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H3213"
         },
@@ -454,7 +454,7 @@
           "surface": "שֹׁ֣תֵי",
           "lemma": "שָׁתָה",
           "translit": "shotey",
-          "morph": "Verb Qal Passive Participle",
+          "morph": "Verb Qal participle active masculine plural construct",
           "glosses": [],
           "strongs": "H8354"
         },
@@ -499,7 +499,7 @@
           "surface": "נִכְרַ֖ת",
           "lemma": "כָּרַת",
           "translit": "nikerat",
-          "morph": "Verb Niphal Participle 3rd masculine singular",
+          "morph": "Verb Niphal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3772"
         },
@@ -508,7 +508,7 @@
           "surface": "מִפִּיכֶֽם",
           "lemma": "פֶּה",
           "translit": "mipiykem",
-          "morph": "Preposition + Noun common masculine singular construct + Suffix plural 2nd masculine",
+          "morph": "Preposition + Noun common masculine singular construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H6310"
         }
@@ -542,7 +542,7 @@
           "surface": "עָלָ֣ה",
           "lemma": "עָלָה",
           "translit": "`alah",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H5927"
         },
@@ -560,7 +560,7 @@
           "surface": "אַרְצִ֔י",
           "lemma": "אֶרֶץ",
           "translit": "'aretsiy",
-          "morph": "Noun common singular construct + Suffix plural 1st common singular",
+          "morph": "Noun common both singular construct + Suffix pronominal 1st person common singular",
           "glosses": [],
           "strongs": "H776"
         },
@@ -569,7 +569,7 @@
           "surface": "עָצ֖וּם",
           "lemma": "עָצוּם",
           "translit": "`atsvm",
-          "morph": "Adjective",
+          "morph": "Adjective adjective masculine singular absolute",
           "glosses": [],
           "strongs": "H6099"
         },
@@ -578,7 +578,7 @@
           "surface": "וְאֵ֣ין",
           "lemma": "אַיִן",
           "translit": "ve'eyn",
-          "morph": "Conjunction + Particle",
+          "morph": "Conjunction + Particle negative",
           "glosses": [],
           "strongs": "H369"
         },
@@ -596,7 +596,7 @@
           "surface": "שִׁנָּיו֙",
           "lemma": "שֵׁן",
           "translit": "shinayv",
-          "morph": "Noun common dual construct + Suffix plural 3rd masculine singular",
+          "morph": "Noun common both dual construct + Suffix pronominal 3rd person masculine singular",
           "glosses": [],
           "strongs": "H8127"
         },
@@ -605,7 +605,7 @@
           "surface": "שִׁנֵּ֣י",
           "lemma": "שֵׁן",
           "translit": "shiney",
-          "morph": "Noun common dual construct",
+          "morph": "Noun common both dual construct",
           "glosses": [],
           "strongs": "H8127"
         },
@@ -632,7 +632,7 @@
           "surface": "לָבִ֖יא",
           "lemma": "לָבִיא",
           "translit": "labiy'",
-          "morph": "Noun common singular absolute",
+          "morph": "Noun common both singular absolute",
           "glosses": [],
           "strongs": "H3833"
         },
@@ -641,7 +641,7 @@
           "surface": "לֽוֹ",
           "lemma": "לֽוֹ",
           "translit": "lvo",
-          "morph": "Preposition + Suffix plural 3rd masculine singular",
+          "morph": "Preposition + Suffix pronominal 3rd person masculine singular",
           "glosses": []
         }
       ],
@@ -656,7 +656,7 @@
           "surface": "שָׂ֤ם",
           "lemma": "שׂוּם",
           "translit": "sham",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H7760"
         },
@@ -665,7 +665,7 @@
           "surface": "גַּפְנִי֙",
           "lemma": "גֶּפֶן",
           "translit": "gapeniy",
-          "morph": "Noun common singular construct + Suffix plural 1st common singular",
+          "morph": "Noun common both singular construct + Suffix pronominal 1st person common singular",
           "glosses": [],
           "strongs": "H1612"
         },
@@ -683,7 +683,7 @@
           "surface": "וּתְאֵנָתִ֖י",
           "lemma": "תְּאֵן",
           "translit": "vte'enatiy",
-          "morph": "Conjunction + Noun common feminine singular construct + Suffix plural 1st common singular",
+          "morph": "Conjunction + Noun common feminine singular construct + Suffix pronominal 1st person common singular",
           "glosses": [],
           "strongs": "H8384"
         },
@@ -701,7 +701,7 @@
           "surface": "חָשֹׂ֤ף",
           "lemma": "חָשַׂף",
           "translit": "chashop",
-          "morph": "Verb Qal Infinitive Absolute",
+          "morph": "Verb Qal infinitive absolute",
           "glosses": [],
           "strongs": "H2834"
         },
@@ -709,8 +709,8 @@
           "id": "joel-1-7-6",
           "surface": "חֲשָׂפָהּ֙",
           "lemma": "חָשַׂף",
-          "translit": "chshapah",
-          "morph": "Verb Qal Participle 3rd masculine singular + Suffix plural 3rd feminine singular",
+          "translit": "chashapah",
+          "morph": "Verb Qal perfect 3rd person masculine singular + Suffix pronominal 3rd person feminine singular",
           "glosses": [],
           "strongs": "H2834"
         },
@@ -719,7 +719,7 @@
           "surface": "וְהִשְׁלִ֔יךְ",
           "lemma": "שָׁלַךְ",
           "translit": "vehisheliyke",
-          "morph": "Conjunction + Verb Hiphil Participle 3rd masculine singular",
+          "morph": "Conjunction + Verb Hiphil perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H7993"
         },
@@ -728,7 +728,7 @@
           "surface": "הִלְבִּ֖ינוּ",
           "lemma": "לָבַן",
           "translit": "hilebiynv",
-          "morph": "Verb Hiphil Participle 3rd common plural",
+          "morph": "Verb Hiphil perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H3835"
         },
@@ -737,7 +737,7 @@
           "surface": "שָׂרִיגֶֽיהָ",
           "lemma": "שָׂרִיג",
           "translit": "shariygeyha",
-          "morph": "Noun common masculine plural construct + Suffix plural 3rd feminine singular",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 3rd person feminine singular",
           "glosses": [],
           "strongs": "H8299"
         }
@@ -752,8 +752,8 @@
           "id": "joel-1-8-0",
           "surface": "אֱלִ֕י",
           "lemma": "אָלָה",
-          "translit": "'liy",
-          "morph": "Verb Qal Weqatal 2nd feminine singular",
+          "translit": "'eliy",
+          "morph": "Verb Qal imperative 2nd person feminine singular",
           "glosses": [],
           "strongs": "H421"
         },
@@ -770,8 +770,8 @@
           "id": "joel-1-8-2",
           "surface": "חֲגֻֽרַת",
           "lemma": "חָגַר",
-          "translit": "chgurat",
-          "morph": "Verb Qal s",
+          "translit": "chagurat",
+          "morph": "Verb Qal participle passive feminine singular construct",
           "glosses": [],
           "strongs": "H2296"
         },
@@ -807,7 +807,7 @@
           "surface": "נְעוּרֶֽיהָ",
           "lemma": "נָעוּר",
           "translit": "ne`vreyha",
-          "morph": "Noun common plural construct + Suffix plural 3rd feminine singular",
+          "morph": "Noun common both plural construct + Suffix pronominal 3rd person feminine singular",
           "glosses": [],
           "strongs": "H5271"
         }
@@ -823,7 +823,7 @@
           "surface": "הָכְרַ֥ת",
           "lemma": "כָּרַת",
           "translit": "hakerat",
-          "morph": "Verb Hophal Participle 3rd masculine singular",
+          "morph": "Verb Hophal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3772"
         },
@@ -868,7 +868,7 @@
           "surface": "אָֽבְלוּ֙",
           "lemma": "אָבַל",
           "translit": "'abelv",
-          "morph": "Verb Qal Participle 3rd common plural",
+          "morph": "Verb Qal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H56"
         },
@@ -876,8 +876,8 @@
           "id": "joel-1-9-6",
           "surface": "הַכֹּ֣הֲנִ֔ים",
           "lemma": "כֹּהֵן",
-          "translit": "hakohniym",
-          "morph": "Particle dual + Noun common masculine plural absolute",
+          "translit": "hakohaniym",
+          "morph": "Particle definite article + Noun common masculine plural absolute",
           "glosses": [],
           "strongs": "H3548"
         },
@@ -886,7 +886,7 @@
           "surface": "מְשָׁרְתֵ֖י",
           "lemma": "שָׁרַת",
           "translit": "mesharetey",
-          "morph": "Verb Piel Passive Participle",
+          "morph": "Verb Piel participle active masculine plural construct",
           "glosses": [],
           "strongs": "H8334"
         },
@@ -911,7 +911,7 @@
           "surface": "שֻׁדַּ֣ד",
           "lemma": "שָׁדַד",
           "translit": "shudad",
-          "morph": "Verb Pual Participle 3rd masculine singular",
+          "morph": "Verb Pual perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H7703"
         },
@@ -929,7 +929,7 @@
           "surface": "אָבְלָ֖ה",
           "lemma": "אָבַל",
           "translit": "'abelah",
-          "morph": "Verb Qal Participle 3rd feminine singular",
+          "morph": "Verb Qal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H56"
         },
@@ -937,7 +937,7 @@
           "id": "joel-1-10-3",
           "surface": "אֲדָמָ֑ה",
           "lemma": "אֲדָמָה",
-          "translit": "'damah",
+          "translit": "'adamah",
           "morph": "Noun common feminine singular absolute",
           "glosses": [],
           "strongs": "H127"
@@ -956,7 +956,7 @@
           "surface": "שֻׁדַּ֣ד",
           "lemma": "שָׁדַד",
           "translit": "shudad",
-          "morph": "Verb Pual Participle 3rd masculine singular",
+          "morph": "Verb Pual perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H7703"
         },
@@ -974,7 +974,7 @@
           "surface": "הוֹבִ֥ישׁ",
           "lemma": "יָבֵשׁ",
           "translit": "hvobiysh",
-          "morph": "Verb Hiphil Participle 3rd masculine singular",
+          "morph": "Verb Hiphil perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -992,7 +992,7 @@
           "surface": "אֻמְלַ֥ל",
           "lemma": "אָמַל",
           "translit": "'umelal",
-          "morph": "Verb Pulal Participle 3rd masculine singular",
+          "morph": "Verb Pulal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H535"
         },
@@ -1017,7 +1017,7 @@
           "surface": "הֹבִ֣ישׁוּ",
           "lemma": "בּוּשׁ",
           "translit": "hobiyshv",
-          "morph": "Verb Hiphil Weqatal 2nd masculine plural",
+          "morph": "Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H954"
         },
@@ -1035,7 +1035,7 @@
           "surface": "הֵילִ֨ילוּ֙",
           "lemma": "יָלַל",
           "translit": "heyliylv",
-          "morph": "Verb Hiphil Weqatal 2nd masculine plural",
+          "morph": "Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H3213"
         },
@@ -1098,7 +1098,7 @@
           "surface": "אָבַ֖ד",
           "lemma": "אָבַד",
           "translit": "'abad",
-          "morph": "Verb Qal Participle 3rd masculine singular",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H6"
         },
@@ -1132,7 +1132,7 @@
           "surface": "הַגֶּ֣פֶן",
           "lemma": "גֶּפֶן",
           "translit": "hagepen",
-          "morph": "Particle dual + Noun common singular absolute",
+          "morph": "Particle definite article + Noun common both singular absolute",
           "glosses": [],
           "strongs": "H1612"
         },
@@ -1141,7 +1141,7 @@
           "surface": "הוֹבִ֔ישָׁה",
           "lemma": "יָבֵשׁ",
           "translit": "hvobiyshah",
-          "morph": "Verb Hiphil Participle 3rd feminine singular",
+          "morph": "Verb Hiphil perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -1150,7 +1150,7 @@
           "surface": "וְהַתְּאֵנָ֖ה",
           "lemma": "תְּאֵן",
           "translit": "vehate'enah",
-          "morph": "Conjunction + Particle dual + Noun common feminine singular absolute",
+          "morph": "Conjunction + Particle definite article + Noun common feminine singular absolute",
           "glosses": [],
           "strongs": "H8384"
         },
@@ -1159,7 +1159,7 @@
           "surface": "אֻמְלָ֑לָה",
           "lemma": "אָמַל",
           "translit": "'umelalah",
-          "morph": "Verb Pulal Participle 3rd feminine singular",
+          "morph": "Verb Pulal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H535"
         },
@@ -1177,7 +1177,7 @@
           "surface": "גַּם",
           "lemma": "גַּם",
           "translit": "gam",
-          "morph": "Particle absolute",
+          "morph": "Particle affirmation",
           "glosses": [],
           "strongs": "H1571"
         },
@@ -1212,7 +1212,7 @@
           "id": "joel-1-12-9",
           "surface": "עֲצֵ֤י",
           "lemma": "עֵץ",
-          "translit": "`tsey",
+          "translit": "`atsey",
           "morph": "Noun common masculine plural construct",
           "glosses": [],
           "strongs": "H6086"
@@ -1222,7 +1222,7 @@
           "surface": "הַשָּׂדֶה֙",
           "lemma": "שָׂדֶה",
           "translit": "hashadeh",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H7704"
         },
@@ -1231,7 +1231,7 @@
           "surface": "יָבֵ֔שׁוּ",
           "lemma": "יָבֵשׁ",
           "translit": "yabeshv",
-          "morph": "Verb Qal Participle 3rd common plural",
+          "morph": "Verb Qal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -1249,7 +1249,7 @@
           "surface": "הֹבִ֥ישׁ",
           "lemma": "יָבֵשׁ",
           "translit": "hobiysh",
-          "morph": "Verb Hiphil Participle 3rd masculine singular",
+          "morph": "Verb Hiphil perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -1301,7 +1301,7 @@
           "surface": "חִגְר֨וּ",
           "lemma": "חָגַר",
           "translit": "chigerv",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H2296"
         },
@@ -1310,7 +1310,7 @@
           "surface": "וְסִפְד֜וּ",
           "lemma": "סָפַד",
           "translit": "vesipedv",
-          "morph": "Conjunction + Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Conjunction + Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H5594"
         },
@@ -1318,8 +1318,8 @@
           "id": "joel-1-13-2",
           "surface": "הַכֹּהֲנִ֗ים",
           "lemma": "כֹּהֵן",
-          "translit": "hakohniym",
-          "morph": "Particle dual + Noun common masculine plural absolute",
+          "translit": "hakohaniym",
+          "morph": "Particle definite article + Noun common masculine plural absolute",
           "glosses": [],
           "strongs": "H3548"
         },
@@ -1328,7 +1328,7 @@
           "surface": "הֵילִ֨ילוּ֙",
           "lemma": "יָלַל",
           "translit": "heyliylv",
-          "morph": "Verb Hiphil Weqatal 2nd masculine plural",
+          "morph": "Verb Hiphil imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H3213"
         },
@@ -1337,7 +1337,7 @@
           "surface": "מְשָׁרְתֵ֣י",
           "lemma": "שָׁרַת",
           "translit": "mesharetey",
-          "morph": "Verb Piel Passive Participle",
+          "morph": "Verb Piel participle active masculine plural construct",
           "glosses": [],
           "strongs": "H8334"
         },
@@ -1355,7 +1355,7 @@
           "surface": "בֹּ֚אוּ",
           "lemma": "בּוֹא",
           "translit": "bo'v",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H935"
         },
@@ -1364,7 +1364,7 @@
           "surface": "לִ֣ינוּ",
           "lemma": "לוּן",
           "translit": "liynv",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H3885"
         },
@@ -1373,7 +1373,7 @@
           "surface": "בַשַּׂקִּ֔ים",
           "lemma": "שַׂק",
           "translit": "bashaqiym",
-          "morph": "Preposition dual + Noun common masculine plural absolute",
+          "morph": "Preposition definite article + Noun common masculine plural absolute",
           "glosses": [],
           "strongs": "H8242"
         },
@@ -1382,7 +1382,7 @@
           "surface": "מְשָׁרְתֵ֖י",
           "lemma": "שָׁרַת",
           "translit": "mesharetey",
-          "morph": "Verb Piel Passive Participle",
+          "morph": "Verb Piel participle active masculine plural construct",
           "glosses": [],
           "strongs": "H8334"
         },
@@ -1390,8 +1390,8 @@
           "id": "joel-1-13-10",
           "surface": "אֱלֹהָ֑י",
           "lemma": "אֱלֹהִים",
-          "translit": "'lohay",
-          "morph": "Noun common masculine plural construct + Suffix plural 1st common singular",
+          "translit": "'elohay",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 1st person common singular",
           "glosses": [],
           "strongs": "H430"
         },
@@ -1409,7 +1409,7 @@
           "surface": "נִמְנַ֛ע",
           "lemma": "מָנַע",
           "translit": "nimena`",
-          "morph": "Verb Niphal Participle 3rd masculine singular",
+          "morph": "Verb Niphal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H4513"
         },
@@ -1426,8 +1426,8 @@
           "id": "joel-1-13-14",
           "surface": "אֱלֹהֵיכֶ֖ם",
           "lemma": "אֱלֹהִים",
-          "translit": "'loheykem",
-          "morph": "Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "translit": "'eloheykem",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H430"
         },
@@ -1461,7 +1461,7 @@
           "surface": "קַדְּשׁוּ",
           "lemma": "קָדַשׁ",
           "translit": "qadeshv",
-          "morph": "Verb Piel Weqatal 2nd masculine plural",
+          "morph": "Verb Piel imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H6942"
         },
@@ -1479,7 +1479,7 @@
           "surface": "קִרְא֣וּ",
           "lemma": "קָרָא",
           "translit": "qire'v",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H7121"
         },
@@ -1487,7 +1487,7 @@
           "id": "joel-1-14-3",
           "surface": "עֲצָרָ֔ה",
           "lemma": "עֲצָרָה",
-          "translit": "`tsarah",
+          "translit": "`atsarah",
           "morph": "Noun common feminine singular absolute",
           "glosses": [],
           "strongs": "H6116"
@@ -1497,7 +1497,7 @@
           "surface": "אִסְפ֣וּ",
           "lemma": "אָסַף",
           "translit": "'isepv",
-          "morph": "Verb Qal Weqatal 2nd masculine plural",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H622"
         },
@@ -1506,7 +1506,7 @@
           "surface": "זְקֵנִ֗ים",
           "lemma": "זָקֵן",
           "translit": "zeqeniym",
-          "morph": "Adjective",
+          "morph": "Adjective adjective masculine plural absolute",
           "glosses": [],
           "strongs": "H2205"
         },
@@ -1524,7 +1524,7 @@
           "surface": "יֹשְׁבֵ֣י",
           "lemma": "יָשַׁב",
           "translit": "yoshebey",
-          "morph": "Verb Qal Passive Participle",
+          "morph": "Verb Qal participle active masculine plural construct",
           "glosses": [],
           "strongs": "H3427"
         },
@@ -1533,7 +1533,7 @@
           "surface": "הָאָ֔רֶץ",
           "lemma": "אֶרֶץ",
           "translit": "ha'arets",
-          "morph": "Particle dual + Noun common singular absolute",
+          "morph": "Particle definite article + Noun common both singular absolute",
           "glosses": [],
           "strongs": "H776"
         },
@@ -1559,8 +1559,8 @@
           "id": "joel-1-14-11",
           "surface": "אֱלֹהֵיכֶ֑ם",
           "lemma": "אֱלֹהִים",
-          "translit": "'loheykem",
-          "morph": "Noun common masculine plural construct + Suffix plural 2nd masculine",
+          "translit": "'eloheykem",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 2nd person masculine plural",
           "glosses": [],
           "strongs": "H430"
         },
@@ -1568,8 +1568,8 @@
           "id": "joel-1-14-12",
           "surface": "וְזַעֲק֖וּ",
           "lemma": "זָעַק",
-          "translit": "veza`qv",
-          "morph": "Conjunction + Verb Qal Weqatal 2nd masculine plural",
+          "translit": "veza`aqv",
+          "morph": "Conjunction + Verb Qal imperative 2nd person masculine plural",
           "glosses": [],
           "strongs": "H2199"
         },
@@ -1602,8 +1602,8 @@
           "id": "joel-1-15-0",
           "surface": "אֲהָ֖הּ",
           "lemma": "אֲהָהּ",
-          "translit": "'hah",
-          "morph": "Particle",
+          "translit": "'ahah",
+          "morph": "Particle interjection",
           "glosses": [],
           "strongs": "H162"
         },
@@ -1612,7 +1612,7 @@
           "surface": "לַיּ֑וֹם",
           "lemma": "יוֹם",
           "translit": "layvom",
-          "morph": "Preposition dual + Noun common masculine singular absolute",
+          "morph": "Preposition definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H3117"
         },
@@ -1630,7 +1630,7 @@
           "surface": "קָרוֹב֙",
           "lemma": "קָרוֹב",
           "translit": "qarvob",
-          "morph": "Adjective",
+          "morph": "Adjective adjective masculine singular absolute",
           "glosses": [],
           "strongs": "H7138"
         },
@@ -1675,7 +1675,7 @@
           "surface": "יָבֽוֹא",
           "lemma": "בּוֹא",
           "translit": "yabvo'",
-          "morph": "Verb Qal Imperative 3rd masculine singular",
+          "morph": "Verb Qal imperfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H935"
         }
@@ -1690,8 +1690,8 @@
           "id": "joel-1-16-0",
           "surface": "הֲל֛וֹא",
           "lemma": "לֹא",
-          "translit": "hlvo'",
-          "morph": "Particle + Particle",
+          "translit": "halvo'",
+          "morph": "Particle interrogative + Particle negative",
           "glosses": [],
           "strongs": "H3808"
         },
@@ -1709,7 +1709,7 @@
           "surface": "עֵינֵ֖ינוּ",
           "lemma": "עַיִן",
           "translit": "`eyneynv",
-          "morph": "Noun common dual construct + Suffix plural 1st common",
+          "morph": "Noun common both dual construct + Suffix pronominal 1st person common plural",
           "glosses": [],
           "strongs": "H5869"
         },
@@ -1727,7 +1727,7 @@
           "surface": "נִכְרָ֑ת",
           "lemma": "כָּרַת",
           "translit": "nikerat",
-          "morph": "Verb Niphal Participle 3rd masculine singular",
+          "morph": "Verb Niphal perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3772"
         },
@@ -1744,8 +1744,8 @@
           "id": "joel-1-16-6",
           "surface": "אֱלֹהֵ֖ינוּ",
           "lemma": "אֱלֹהִים",
-          "translit": "'loheynv",
-          "morph": "Noun common masculine plural construct + Suffix plural 1st common",
+          "translit": "'eloheynv",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 1st person common plural",
           "glosses": [],
           "strongs": "H430"
         },
@@ -1779,7 +1779,7 @@
           "surface": "עָבְשׁ֣וּ",
           "lemma": "עָבַשׁ",
           "translit": "`abeshv",
-          "morph": "Verb Qal Participle 3rd common plural",
+          "morph": "Verb Qal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H5685"
         },
@@ -1806,7 +1806,7 @@
           "surface": "מֶגְרְפֹ֣תֵיהֶ֔ם",
           "lemma": "מִגְרָפָה",
           "translit": "megerepoteyhem",
-          "morph": "Noun common feminine plural construct + Suffix plural 3rd masculine",
+          "morph": "Noun common feminine plural construct + Suffix pronominal 3rd person masculine plural",
           "glosses": [],
           "strongs": "H4053"
         },
@@ -1815,7 +1815,7 @@
           "surface": "נָשַׁ֨מּוּ֙",
           "lemma": "שָׁמֵם",
           "translit": "nashamv",
-          "morph": "Verb Niphal Participle 3rd common plural",
+          "morph": "Verb Niphal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H8074"
         },
@@ -1833,7 +1833,7 @@
           "surface": "נֶהֶרְס֖וּ",
           "lemma": "הָרַס",
           "translit": "neheresv",
-          "morph": "Verb Niphal Participle 3rd common plural",
+          "morph": "Verb Niphal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H2040"
         },
@@ -1860,7 +1860,7 @@
           "surface": "הֹבִ֖ישׁ",
           "lemma": "יָבֵשׁ",
           "translit": "hobiysh",
-          "morph": "Verb Hiphil Participle 3rd masculine singular",
+          "morph": "Verb Hiphil perfect 3rd person masculine singular",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -1885,7 +1885,7 @@
           "surface": "מַה",
           "lemma": "מָה",
           "translit": "mah",
-          "morph": "Particle",
+          "morph": "Particle interrogative",
           "glosses": [],
           "strongs": "H4100"
         },
@@ -1894,7 +1894,7 @@
           "surface": "נֶּאֶנְחָ֣ה",
           "lemma": "אָנַח",
           "translit": "ne'enechah",
-          "morph": "Verb Niphal Participle 3rd feminine singular",
+          "morph": "Verb Niphal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H584"
         },
@@ -1912,7 +1912,7 @@
           "surface": "נָבֹ֨כוּ֙",
           "lemma": "בּוּךְ",
           "translit": "nabokv",
-          "morph": "Verb Niphal Participle 3rd common plural",
+          "morph": "Verb Niphal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H943"
         },
@@ -1930,7 +1930,7 @@
           "surface": "בָקָ֔ר",
           "lemma": "בָּקָר",
           "translit": "baqar",
-          "morph": "Noun common singular absolute",
+          "morph": "Noun common both singular absolute",
           "glosses": [],
           "strongs": "H1241"
         },
@@ -1948,7 +1948,7 @@
           "surface": "אֵ֥ין",
           "lemma": "אַיִן",
           "translit": "'eyn",
-          "morph": "Particle",
+          "morph": "Particle negative",
           "glosses": [],
           "strongs": "H369"
         },
@@ -1966,7 +1966,7 @@
           "surface": "לָהֶ֑ם",
           "lemma": "לָהֶ֑ם",
           "translit": "lahem",
-          "morph": "Preposition + Suffix plural 3rd masculine",
+          "morph": "Preposition + Suffix pronominal 3rd person masculine plural",
           "glosses": []
         },
         {
@@ -1974,7 +1974,7 @@
           "surface": "גַּם",
           "lemma": "גַּם",
           "translit": "gam",
-          "morph": "Particle absolute",
+          "morph": "Particle affirmation",
           "glosses": [],
           "strongs": "H1571"
         },
@@ -1992,7 +1992,7 @@
           "surface": "הַצֹּ֖אן",
           "lemma": "צֹאן",
           "translit": "hatso'n",
-          "morph": "Particle dual + Noun common singular absolute",
+          "morph": "Particle definite article + Noun common both singular absolute",
           "glosses": [],
           "strongs": "H6629"
         },
@@ -2001,7 +2001,7 @@
           "surface": "נֶאְשָֽׁמוּ",
           "lemma": "אָשַׁם",
           "translit": "ne'eshamv",
-          "morph": "Verb Niphal Participle 3rd common plural",
+          "morph": "Verb Niphal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H816"
         }
@@ -2017,7 +2017,7 @@
           "surface": "אֵלֶ֥יךָ",
           "lemma": "אֵל",
           "translit": "'eleyka",
-          "morph": "Preposition + Suffix plural 2nd masculine singular",
+          "morph": "Preposition + Suffix pronominal 2nd person masculine singular",
           "glosses": [],
           "strongs": "H413"
         },
@@ -2035,7 +2035,7 @@
           "surface": "אֶקְרָ֑א",
           "lemma": "קָרָא",
           "translit": "'eqera'",
-          "morph": "Verb Qal Imperative 1st common singular",
+          "morph": "Verb Qal imperfect 1st person common singular",
           "glosses": [],
           "strongs": "H7121"
         },
@@ -2053,7 +2053,7 @@
           "surface": "אֵ֗שׁ",
           "lemma": "אֵשׁ",
           "translit": "'esh",
-          "morph": "Noun common singular absolute",
+          "morph": "Noun common both singular absolute",
           "glosses": [],
           "strongs": "H784"
         },
@@ -2062,7 +2062,7 @@
           "surface": "אָֽכְלָה֙",
           "lemma": "אָכַל",
           "translit": "'akelah",
-          "morph": "Verb Qal Participle 3rd feminine singular",
+          "morph": "Verb Qal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H398"
         },
@@ -2097,8 +2097,8 @@
           "id": "joel-1-19-9",
           "surface": "לִהֲטָ֖ה",
           "lemma": "לָהַט",
-          "translit": "lihtah",
-          "morph": "Verb Piel Participle 3rd feminine singular",
+          "translit": "lihatah",
+          "morph": "Verb Piel perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H3857"
         },
@@ -2115,7 +2115,7 @@
           "id": "joel-1-19-11",
           "surface": "עֲצֵ֥י",
           "lemma": "עֵץ",
-          "translit": "`tsey",
+          "translit": "`atsey",
           "morph": "Noun common masculine plural construct",
           "glosses": [],
           "strongs": "H6086"
@@ -2125,7 +2125,7 @@
           "surface": "הַשָּׂדֶֽה",
           "lemma": "שָׂדֶה",
           "translit": "hashadeh",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H7704"
         }
@@ -2141,7 +2141,7 @@
           "surface": "גַּם",
           "lemma": "גַּם",
           "translit": "gam",
-          "morph": "Particle absolute",
+          "morph": "Particle affirmation",
           "glosses": [],
           "strongs": "H1571"
         },
@@ -2149,7 +2149,7 @@
           "id": "joel-1-20-1",
           "surface": "בַּהֲמ֥וֹת",
           "lemma": "בְּהֵמָה",
-          "translit": "bahmvot",
+          "translit": "bahamvot",
           "morph": "Noun common feminine plural construct",
           "glosses": [],
           "strongs": "H929"
@@ -2167,8 +2167,8 @@
           "id": "joel-1-20-3",
           "surface": "תַּעֲר֣וֹג",
           "lemma": "עָרַג",
-          "translit": "ta`rvog",
-          "morph": "Verb Qal Imperative 3rd feminine singular",
+          "translit": "ta`arvog",
+          "morph": "Verb Qal imperfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H6165"
         },
@@ -2177,7 +2177,7 @@
           "surface": "אֵלֶ֑יךָ",
           "lemma": "אֵל",
           "translit": "'eleyka",
-          "morph": "Preposition + Suffix plural 2nd masculine singular",
+          "morph": "Preposition + Suffix pronominal 2nd person masculine singular",
           "glosses": [],
           "strongs": "H413"
         },
@@ -2195,7 +2195,7 @@
           "surface": "יָֽבְשׁוּ֙",
           "lemma": "יָבֵשׁ",
           "translit": "yabeshv",
-          "morph": "Verb Qal Participle 3rd common plural",
+          "morph": "Verb Qal perfect 3rd person common plural",
           "glosses": [],
           "strongs": "H3001"
         },
@@ -2203,7 +2203,7 @@
           "id": "joel-1-20-7",
           "surface": "אֲפִ֣יקֵי",
           "lemma": "אָפִיק",
-          "translit": "'piyqey",
+          "translit": "'apiyqey",
           "morph": "Noun common masculine plural construct",
           "glosses": [],
           "strongs": "H650"
@@ -2222,7 +2222,7 @@
           "surface": "וְאֵ֕שׁ",
           "lemma": "אֵשׁ",
           "translit": "ve'esh",
-          "morph": "Conjunction + Noun common singular absolute",
+          "morph": "Conjunction + Noun common both singular absolute",
           "glosses": [],
           "strongs": "H784"
         },
@@ -2231,7 +2231,7 @@
           "surface": "אָכְלָ֖ה",
           "lemma": "אָכַל",
           "translit": "'akelah",
-          "morph": "Verb Qal Participle 3rd feminine singular",
+          "morph": "Verb Qal perfect 3rd person feminine singular",
           "glosses": [],
           "strongs": "H398"
         },
@@ -2249,7 +2249,7 @@
           "surface": "הַמִּדְבָּֽר",
           "lemma": "מִדְבָּר",
           "translit": "hamidebar",
-          "morph": "Particle dual + Noun common masculine singular absolute",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
           "glosses": [],
           "strongs": "H4057"
         }

@@ -18,7 +18,9 @@ export function VerseReader({ verse, selectedTokenId, onSelectToken }: VerseRead
         <h2 className="font-serif text-sm uppercase tracking-[0.18em] text-muted-foreground">
           {verse.ref}
         </h2>
-        <span className="text-xs text-muted-foreground">{isHebrew ? "WLC (BHS)" : "SBLGNT"}</span>
+        {verse.sources ? (
+          <span className="text-xs text-muted-foreground">{verse.sources.original.label}</span>
+        ) : null}
       </header>
 
       <p className="font-serif text-2xl leading-relaxed text-reader-ink md:text-[1.7rem]">
@@ -46,17 +48,19 @@ export function VerseReader({ verse, selectedTokenId, onSelectToken }: VerseRead
                     console.log(`[VerseReader] Token clicked: ${t.lemma || t.surface} (${t.id})`);
                     onSelectToken(t.id);
                   }}
+                  aria-label={`${t.word ?? t.surface}, lemma ${t.lemma}, open word analysis`}
                   aria-pressed={isSelected}
+                  disabled={!isClickable}
                   className={cn(
-                    "rounded-sm px-0.5 transition-colors cursor-pointer",
+                    "rounded-sm px-0.5 transition-colors",
                     "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     isSelected
-                      ? "bg-accent-scholar/15 text-accent-scholar underline decoration-accent-scholar/70 decoration-1 underline-offset-[6px]"
+                      ? "bg-accent-scholar/15 text-accent-scholar underline decoration-accent-scholar/70 decoration-1 underline-offset-[6px] ring-1 ring-accent-scholar/50"
                       : isCurated
-                        ? "border-b border-dotted border-accent-scholar/70 text-foreground hover:bg-accent hover:border-solid hover:border-accent-scholar"
+                        ? "cursor-pointer border-b border-dotted border-accent-scholar/70 text-foreground hover:bg-accent hover:border-solid hover:border-accent-scholar"
                         : isClickable
-                          ? "hover:bg-accent hover:text-foreground hover:underline hover:decoration-accent-scholar/30 hover:underline-offset-[6px]"
-                          : "opacity-60",
+                          ? "cursor-pointer hover:bg-accent hover:text-foreground hover:underline hover:decoration-accent-scholar/30 hover:underline-offset-[6px]"
+                          : "cursor-default opacity-60",
                     isHebrew ? "text-foreground/90" : "text-greek-ink/90",
                   )}
                 >

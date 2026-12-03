@@ -315,6 +315,28 @@ function transliterateGreek(word) {
   return cleanStr;
 }
 
+function cleanStrongGloss(description, fallback) {
+  const candidates = String(description || "")
+    .split(":--")
+    .flatMap((part) => part.split(";"))
+    .flatMap((part) => part.split(","))
+    .map((part) => part.replace(/[()]/g, "").trim().toLowerCase())
+    .filter(Boolean);
+
+  const placeholderPatterns = [
+    /^from\s/i,
+    /^apparently\b/i,
+    /^of uncertain affinity\b/i,
+    /^the first person singular present indicative\b/i,
+  ];
+  const usable = candidates.find(
+    (candidate) =>
+      candidate.length > 1 && !placeholderPatterns.some((pattern) => pattern.test(candidate)),
+  );
+
+  return usable || fallback;
+}
+
 // Main execution function
 async function main() {
   console.log("🚀 Phase 1 Ingestion: Starting Real GNT Corpus Ingestion...");
@@ -445,13 +467,7 @@ async function main() {
       if (mappedStrong) {
         const strongEntry = strongsMap.get(mappedStrong);
         if (strongEntry && strongEntry.description) {
-          // Parse a short gloss from Strong's definition
-          const shortDef = strongEntry.description
-            .split(";")[0]
-            .split(",")[0]
-            .replace(/[()]/g, "")
-            .trim()
-            .toLowerCase();
+          const shortDef = cleanStrongGloss(strongEntry.description, cleanLemma);
           if (shortDef && shortDef.length > 1) {
             glosses = [shortDef];
           }
@@ -555,7 +571,7 @@ async function main() {
         translit: entry.xlit || transliterateGreek(entry.lemma),
         pronunciation: entry.pronounce || "",
         morphSummary: "Strong's Lexicon Fallback",
-        glosses: [entry.description.split(";")[0].split(",")[0].trim()],
+        glosses: [cleanStrongGloss(entry.description, cleanLemma)],
         shortDef: entry.description,
         strongs: entry.number,
         frequency: lemmaFrequency.get(cleanLemma) || 0,

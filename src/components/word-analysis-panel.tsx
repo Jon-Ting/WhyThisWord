@@ -1,19 +1,9 @@
-import {
-  X,
-  BookOpen,
-  GitCompare,
-  Sparkles,
-  History,
-  Info,
-  Loader2,
-  PanelRightClose,
-} from "lucide-react";
+import { X, Sparkles, Loader2, PanelRightClose, Info } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { CorpusToken, WordAnalysis, Verse } from "@/lib/corpus";
+import type { CorpusToken, SemanticNeighbour, WordAnalysis, Verse } from "@/lib/corpus";
 import { getWordAnalysis } from "@/lib/corpus";
 import { useSettings } from "@/hooks/use-settings";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import logoIcon from "../../assets/logos/icon-rounded-light.png";
 
@@ -27,7 +17,7 @@ interface WordAnalysisPanelProps {
 export function WordAnalysisPanel({ token, verse, onClose, onCollapse }: WordAnalysisPanelProps) {
   const [analysis, setAnalysis] = useState<WordAnalysis | null>(null);
   const [loading, setLoading] = useState(false);
-  const { aiSynthesisEnabled } = useSettings();
+  const { aiSynthesisEnabled, updateSettings } = useSettings();
 
   const language = verse?.language || "greek";
   const isHebrew = language === "hebrew" || language === "aramaic";
@@ -51,11 +41,9 @@ export function WordAnalysisPanel({ token, verse, onClose, onCollapse }: WordAna
         }
       : undefined;
 
-    console.log(`[Panel] Fetching analysis for lemma: ${token.lemma}`);
     getWordAnalysis(token.lemma, context, { disableAI: !aiSynthesisEnabled })
       .then((res) => {
         if (active) {
-          console.log(`[Panel] Analysis received for: ${token.lemma}`, res);
           setAnalysis(res || null);
           setLoading(false);
         }
@@ -78,63 +66,79 @@ export function WordAnalysisPanel({ token, verse, onClose, onCollapse }: WordAna
 
   return (
     <aside className="flex h-full flex-col bg-card">
-      <header className="flex items-start justify-between gap-3 border-b border-border/70 px-6 py-5">
-        <div className="min-w-0">
-          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Word analysis</p>
-          <h3 className={cn("mt-1 text-3xl leading-tight text-foreground", langFont)}>
-            {token.lemma}
-          </h3>
-          <p className="mt-1 font-serif text-sm italic text-muted-foreground">
-            {token.translit} · {token.morph}
-          </p>
-        </div>
-        <div className="flex items-center gap-0.5">
-          {onCollapse && (
+      <header className="border-b border-border/70 px-6 py-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Why this word?
+            </p>
+            <h3 className={cn("mt-1 text-3xl leading-tight text-foreground", langFont)}>
+              {token.lemma}
+            </h3>
+            <p className="mt-1 font-serif text-sm italic text-muted-foreground">
+              {token.translit} · {analysis?.morphSummary || token.morph}
+            </p>
+          </div>
+          <div className="flex items-center gap-0.5">
+            {onCollapse && (
+              <button
+                type="button"
+                onClick={onCollapse}
+                aria-label="Collapse panel"
+                className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <PanelRightClose className="h-4 w-4" />
+              </button>
+            )}
             <button
               type="button"
-              onClick={onCollapse}
-              aria-label="Collapse panel"
+              onClick={onClose}
+              aria-label="Close analysis"
               className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
-              <PanelRightClose className="h-4 w-4" />
+              <X className="h-4 w-4" />
             </button>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close analysis"
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          </div>
         </div>
+
+        {verse ? (
+          <p className="mt-3 font-serif text-sm leading-relaxed text-reader-ink">
+            <span className="text-muted-foreground">{verse.ref} · </span>“{verse.englishText}”
+          </p>
+        ) : null}
+        {analysis ? <ProvenanceLine analysis={analysis} /> : null}
       </header>
 
       <ScrollArea className="flex-1">
-        <div className="space-y-10 px-6 py-6">
+        <div className="space-y-8 px-6 py-6">
           {loading ? (
             <div className="flex h-40 flex-col items-center justify-center gap-2 text-muted-foreground">
               <Loader2 className="h-5 w-5 animate-spin text-accent-scholar/80" />
               <p className="text-xs font-serif italic text-muted-foreground/80">
-                Loading definition...
+                Looking for alternatives…
               </p>
             </div>
           ) : analysis ? (
             <>
-              <LexicalSection analysis={analysis} token={token} language={language} />
-              {analysis.neighbours && analysis.neighbours.length > 0 && (
-                <>
-                  <NuanceSection analysis={analysis} language={language} />
-                  <ReplaceSection analysis={analysis} language={language} />
-                </>
-              )}
-              {analysis.examples && analysis.examples.length > 0 && (
+              <AlternativesSection
+                analysis={analysis}
+                language={language}
+                aiSynthesisEnabled={aiSynthesisEnabled}
+                onEnableAI={() => updateSettings({ aiSynthesisEnabled: true })}
+              />
+              <LexicalDetails analysis={analysis} token={token} language={language} />
+              {analysis.examples && analysis.examples.length > 0 ? (
                 <ExamplesSection analysis={analysis} language={language} />
-              )}
+              ) : null}
               <Disclaimer />
             </>
           ) : (
-            <NoAnalysisFallback token={token} language={language} />
+            <TokenFallback
+              token={token}
+              language={language}
+              aiSynthesisEnabled={aiSynthesisEnabled}
+              onEnableAI={() => updateSettings({ aiSynthesisEnabled: true })}
+            />
           )}
         </div>
       </ScrollArea>
@@ -142,29 +146,204 @@ export function WordAnalysisPanel({ token, verse, onClose, onCollapse }: WordAna
   );
 }
 
-function SectionLabel({
-  icon: Icon,
-  letter,
-  children,
+function ProvenanceLine({ analysis }: { analysis: WordAnalysis }) {
+  const isAI = analysis.provenance.kind === "ai" || analysis.provenance.kind === "cache";
+
+  return (
+    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+      {analysis.provenance.label}
+      {isAI ? " · AI-generated; read as a cautious study aid" : ""}
+    </p>
+  );
+}
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+      {children}
+    </h4>
+  );
+}
+
+function AlternativesSection({
+  analysis,
+  language,
+  aiSynthesisEnabled,
+  onEnableAI,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
-  letter: string;
-  children: React.ReactNode;
+  analysis: WordAnalysis;
+  language: string;
+  aiSynthesisEnabled: boolean;
+  onEnableAI: () => void;
+}) {
+  const isHebrew = language === "hebrew" || language === "aramaic";
+  const langFont = isHebrew ? "font-hebrew" : "font-greek";
+  const neighbours = analysis.neighbours ?? [];
+  const contrasted = neighbours.filter((n) => n.distinction || n.ifReplaced || n.overlap);
+
+  if (contrasted.length === 0) {
+    return (
+      <section>
+        <SectionHeading>What else could have stood here?</SectionHeading>
+        <div className="mt-3 space-y-4">
+          <p className="font-serif text-[15px] leading-relaxed text-reader-ink">
+            No prepared comparison has been written for{" "}
+            <span className={cn(langFont)}>{analysis.lemma}</span> yet.
+          </p>
+          {neighbours.length > 0 ? (
+            <DomainLeads neighbours={neighbours} langFont={langFont} />
+          ) : null}
+          <AIComparisonsCallout aiSynthesisEnabled={aiSynthesisEnabled} onEnableAI={onEnableAI} />
+        </div>
+      </section>
+    );
+  }
+
+  const bare = neighbours.filter((n) => !contrasted.includes(n));
+
+  return (
+    <section>
+      <SectionHeading>What else could have stood here?</SectionHeading>
+      <p className="mt-2 font-serif text-sm leading-relaxed text-muted-foreground">
+        Nearby terms the author could have reached for, and what tilts in or out if one replaces the
+        other.
+      </p>
+      <ol className="mt-4 space-y-4">
+        {contrasted.map((n) => (
+          <li key={n.lemma} className="rounded-lg border border-border/70 bg-background/40 p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h5 className={cn("text-xl text-foreground", langFont)}>{n.lemma}</h5>
+              <span className="font-serif text-xs italic text-muted-foreground">{n.translit}</span>
+            </div>
+
+            {n.ifReplaced ? (
+              <div className="mt-3 border-l-2 border-accent-scholar/60 pl-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-scholar/90">
+                  If swapped
+                </p>
+                <p className="mt-1 font-serif text-[15px] italic leading-relaxed text-reader-ink">
+                  {n.ifReplaced}
+                </p>
+              </div>
+            ) : null}
+
+            {n.distinction ? (
+              <div className="mt-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Distinction
+                </p>
+                <p className="mt-1 font-serif text-[15px] leading-relaxed text-reader-ink">
+                  {n.distinction}
+                </p>
+              </div>
+            ) : null}
+
+            {n.overlap || n.typicalUsage || n.shortDef ? (
+              <details className="mt-3 [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none text-xs text-muted-foreground transition-colors hover:text-foreground">
+                  Overlap and usage
+                </summary>
+                {n.overlap ? (
+                  <p className="mt-2 font-serif text-sm leading-relaxed text-reader-ink">
+                    <span className="text-muted-foreground">Overlap: </span>
+                    {n.overlap}
+                  </p>
+                ) : null}
+                {n.typicalUsage ? (
+                  <p className="mt-1 font-serif text-sm leading-relaxed text-reader-ink">
+                    <span className="text-muted-foreground">Usage: </span>
+                    {n.typicalUsage}
+                  </p>
+                ) : null}
+                {n.shortDef ? (
+                  <p className="mt-1 font-serif text-sm italic leading-relaxed text-reader-ink">
+                    {n.shortDef}
+                  </p>
+                ) : null}
+              </details>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      {bare.length > 0 ? (
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Also in this semantic field: {bare.map((n) => n.lemma).join(" · ")}. No prepared contrast
+          for these yet.
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function DomainLeads({
+  neighbours,
+  langFont,
+}: {
+  neighbours: SemanticNeighbour[];
+  langFont: string;
 }) {
   return (
-    <div className="mb-3 flex items-center gap-2">
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-border text-[10px] font-medium text-muted-foreground">
-        {letter}
-      </span>
-      <Icon className="h-3.5 w-3.5 text-accent-scholar" />
-      <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-        {children}
-      </h4>
+    <div>
+      <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+        Shares a semantic domain with
+      </p>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {neighbours.map((n) => (
+          <li
+            key={n.lemma}
+            className={cn(
+              "rounded-full border border-border/70 bg-background/60 px-3 py-1 text-sm text-foreground",
+              langFont,
+            )}
+            title={n.shortDef}
+          >
+            {n.lemma}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs italic leading-relaxed text-muted-foreground">
+        A shared domain is a lead, not a verdict: no worked comparison shows that any of these could
+        stand in this verse.
+      </p>
     </div>
   );
 }
 
-function LexicalSection({
+function AIComparisonsCallout({
+  aiSynthesisEnabled,
+  onEnableAI,
+}: {
+  aiSynthesisEnabled: boolean;
+  onEnableAI: () => void;
+}) {
+  if (aiSynthesisEnabled) {
+    return (
+      <p className="text-xs italic leading-relaxed text-muted-foreground">
+        AI comparisons are on, but none was returned for this word. The service may be unavailable
+        or not configured.
+      </p>
+    );
+  }
+
+  return (
+    <div className="rounded-md border border-border bg-background/70 p-3">
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Generate a cautious AI comparison for this word in this verse. The verse context is sent to
+        the configured AI service and the result is cached.
+      </p>
+      <button
+        type="button"
+        onClick={onEnableAI}
+        className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <Sparkles className="h-3.5 w-3.5" />
+        Generate a comparison
+      </button>
+    </div>
+  );
+}
+
+function LexicalDetails({
   analysis,
   token,
   language,
@@ -177,151 +356,47 @@ function LexicalSection({
   const langFont = isHebrew ? "font-hebrew" : "font-greek";
 
   return (
-    <section>
-      <SectionLabel icon={BookOpen} letter="A">
-        Lexical
-      </SectionLabel>
-      <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 text-sm">
-        <dt className="text-muted-foreground">Surface</dt>
-        <dd className={cn("text-base", langFont)}>{token.surface}</dd>
-        <dt className="text-muted-foreground">Lemma</dt>
-        <dd className={cn("text-base", langFont)}>{analysis.lemma}</dd>
-        <dt className="text-muted-foreground">Translit.</dt>
-        <dd className="font-serif italic">{analysis.translit}</dd>
-        <dt className="text-muted-foreground">Pronunciation</dt>
-        <dd className="font-mono text-xs text-muted-foreground">{analysis.pronunciation}</dd>
-        <dt className="text-muted-foreground">Morphology</dt>
-        <dd>{analysis.morphSummary}</dd>
-        <dt className="text-muted-foreground">Glosses</dt>
-        <dd className="text-foreground">{analysis.glosses.join(" · ")}</dd>
-        {analysis.domains && analysis.domains.length > 0 && (
-          <>
-            <dt className="text-muted-foreground">Themes</dt>
-            <dd className="text-xs italic text-accent-scholar/90">
-              {analysis.domains.join(" · ")}
-            </dd>
-          </>
-        )}
-        {analysis.frequency !== undefined && (
-          <>
-            <dt className="text-muted-foreground">Frequency</dt>
-            <dd className="text-xs">
-              Appears <span className="font-semibold text-foreground">{analysis.frequency}</span>{" "}
-              times in the {language === "greek" ? "NT" : "Bible"}
-            </dd>
-          </>
-        )}
-      </dl>
-      <p className="mt-4 font-serif text-[15px] leading-relaxed text-reader-ink">
-        {analysis.shortDef}
-      </p>
-    </section>
-  );
-}
-
-function NuanceSection({ analysis, language }: { analysis: WordAnalysis; language: string }) {
-  const hasNuance = analysis.neighbours.some((n) => n.overlap || n.distinction);
-  const isHebrew = language === "hebrew" || language === "aramaic";
-  const langFont = isHebrew ? "font-hebrew" : "font-greek";
-
-  if (!hasNuance) {
-    return (
-      <section>
-        <SectionLabel icon={GitCompare} letter="B/C">
-          Semantic neighbours
-        </SectionLabel>
-        <div className="flex flex-col gap-3">
-          {analysis.neighbours.map((n) => (
-            <div key={n.lemma} className="rounded-lg border border-border/70 bg-background/40 p-4">
-              <div className="flex items-baseline justify-between gap-3">
-                <h5 className={cn("text-xl text-foreground", langFont)}>{n.lemma}</h5>
-                <span className="font-serif text-xs italic text-muted-foreground">
-                  {n.translit}
-                </span>
-              </div>
-              {n.shortDef && (
-                <p className="mt-2 font-serif text-sm leading-relaxed text-reader-ink line-clamp-2 italic">
-                  {n.shortDef}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs italic text-muted-foreground">
-          Activate AI synthesis to see a detailed contrastive analysis between these terms in this
-          specific context.
+    <details className="rounded-lg border border-border/70 bg-background/40 [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground">
+        Lexical details
+      </summary>
+      <div className="px-4 pb-4">
+        <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt className="text-muted-foreground">Surface</dt>
+          <dd className={cn("text-base", langFont)}>{token.surface}</dd>
+          <dt className="text-muted-foreground">Lemma</dt>
+          <dd className={cn("text-base", langFont)}>{analysis.lemma}</dd>
+          <dt className="text-muted-foreground">Translit.</dt>
+          <dd className="font-serif italic">{analysis.translit}</dd>
+          <dt className="text-muted-foreground">Morphology</dt>
+          <dd>{analysis.morphSummary}</dd>
+          <dt className="text-muted-foreground">Glosses</dt>
+          <dd className="text-foreground">{analysis.glosses.join(" · ")}</dd>
+          <dt className="text-muted-foreground">Pronunciation</dt>
+          <dd className="font-mono text-xs text-muted-foreground">{analysis.pronunciation}</dd>
+          {analysis.domains && analysis.domains.length > 0 ? (
+            <>
+              <dt className="text-muted-foreground">Themes</dt>
+              <dd className="text-xs italic text-accent-scholar/90">
+                {analysis.domains.join(" · ")}
+              </dd>
+            </>
+          ) : null}
+          {analysis.frequency !== undefined ? (
+            <>
+              <dt className="text-muted-foreground">Frequency</dt>
+              <dd className="text-xs">
+                Appears <span className="font-semibold text-foreground">{analysis.frequency}</span>{" "}
+                times in the {language === "greek" ? "NT" : "Bible"}
+              </dd>
+            </>
+          ) : null}
+        </dl>
+        <p className="mt-4 font-serif text-[15px] leading-relaxed text-reader-ink">
+          {analysis.shortDef}
         </p>
-      </section>
-    );
-  }
-
-  return (
-    <section>
-      <SectionLabel icon={GitCompare} letter="B/C">
-        Semantic neighbours & nuance
-      </SectionLabel>
-      <ul className="space-y-5">
-        {analysis.neighbours.map((n) => (
-          <li key={n.lemma} className="rounded-lg border border-border/70 bg-background/40 p-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <h5 className={cn("text-xl text-foreground", langFont)}>{n.lemma}</h5>
-              <span className="font-serif text-xs italic text-muted-foreground">{n.translit}</span>
-            </div>
-            <NuanceRow label="Overlap">{n.overlap}</NuanceRow>
-            <NuanceRow label="Distinction">{n.distinction}</NuanceRow>
-            <NuanceRow label="Typical usage">{n.typicalUsage}</NuanceRow>
-            <NuanceRow label="Possible implication">{n.implication}</NuanceRow>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function NuanceRow({ label, children }: { label: string; children: React.ReactNode }) {
-  if (!children) return null;
-  return (
-    <div className="mt-3">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </p>
-      <p className="mt-1 font-serif text-[15px] leading-relaxed text-reader-ink">{children}</p>
-    </div>
-  );
-}
-
-function ReplaceSection({ analysis, language }: { analysis: WordAnalysis; language: string }) {
-  const hasReplaceData = analysis.neighbours.some((n) => n.ifReplaced);
-  if (!hasReplaceData) return null;
-
-  const isHebrew = language === "hebrew" || language === "aramaic";
-  const langFont = isHebrew ? "font-hebrew" : "font-greek";
-
-  return (
-    <section>
-      <SectionLabel icon={Sparkles} letter="D">
-        What changes if replaced?
-      </SectionLabel>
-      <ul className="space-y-4">
-        {analysis.neighbours.map((n) => {
-          if (!n.ifReplaced) return null;
-          return (
-            <li
-              key={n.lemma}
-              className="border-l-2 border-accent-scholar/60 bg-accent-scholar/5 px-4 py-3"
-            >
-              <p className="text-xs uppercase tracking-[0.14em] text-accent-scholar/90">
-                If <span className={cn("normal-case", langFont)}>{analysis.lemma}</span> →{" "}
-                <span className={cn("normal-case", langFont)}>{n.lemma}</span>
-              </p>
-              <p className="mt-1.5 font-serif text-[15px] leading-relaxed italic text-reader-ink">
-                {n.ifReplaced}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+      </div>
+    </details>
   );
 }
 
@@ -330,11 +405,11 @@ function ExamplesSection({ analysis, language }: { analysis: WordAnalysis; langu
   const langFont = isHebrew ? "font-hebrew" : "font-greek";
 
   return (
-    <section>
-      <SectionLabel icon={History} letter="E">
-        Usage examples
-      </SectionLabel>
-      <ul className="space-y-4">
+    <details className="rounded-lg border border-border/70 bg-background/40 [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground">
+        Elsewhere in the corpus
+      </summary>
+      <ul className="space-y-4 px-4 pb-4">
         {analysis.examples.map((ex) => (
           <li key={ex.ref + ex.originalSnippet}>
             <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{ex.ref}</p>
@@ -354,51 +429,53 @@ function ExamplesSection({ analysis, language }: { analysis: WordAnalysis; langu
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
 
 function Disclaimer() {
   return (
-    <>
-      <Separator />
-      <p className="flex items-start gap-2 text-xs italic leading-relaxed text-muted-foreground">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        <span>
-          Comparative notes are interpretive aids, not verdicts. Original language synonyms overlap
-          substantially; nuance suggestions are offered as starting points for careful reading, not
-          as the author's certain intent.
-        </span>
-      </p>
-    </>
+    <p className="flex items-start gap-2 text-xs italic leading-relaxed text-muted-foreground">
+      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+      <span>
+        Comparative notes are interpretive aids, not verdicts. Original-language synonyms overlap
+        substantially; nuance suggestions are starting points for careful reading, not the author's
+        certain intent.
+      </span>
+    </p>
   );
 }
 
-function NoAnalysisFallback({ token, language }: { token: CorpusToken; language: string }) {
+function TokenFallback({
+  token,
+  language,
+  aiSynthesisEnabled,
+  onEnableAI,
+}: {
+  token: CorpusToken;
+  language: string;
+  aiSynthesisEnabled: boolean;
+  onEnableAI: () => void;
+}) {
   const isHebrew = language === "hebrew" || language === "aramaic";
   const langFont = isHebrew ? "font-hebrew" : "font-greek";
 
   return (
     <section className="space-y-4">
-      <SectionLabel icon={BookOpen} letter="A">
-        Lexical
-      </SectionLabel>
-      <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 text-sm">
+      <SectionHeading>What else could have stood here?</SectionHeading>
+      <p className="font-serif text-[15px] leading-relaxed text-reader-ink">
+        No entry is available for <span className={cn(langFont)}>{token.lemma}</span>, so no
+        alternatives can be shown.
+      </p>
+      <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-sm">
         <dt className="text-muted-foreground">Surface</dt>
         <dd className={cn("text-base", langFont)}>{token.surface}</dd>
-        <dt className="text-muted-foreground">Lemma</dt>
-        <dd className={cn("text-base", langFont)}>{token.lemma}</dd>
         <dt className="text-muted-foreground">Morphology</dt>
         <dd>{token.morph}</dd>
         <dt className="text-muted-foreground">Glosses</dt>
         <dd>{token.glosses.join(" · ")}</dd>
       </dl>
-      <p className="font-serif text-sm italic text-muted-foreground">
-        No standard definition or curated comparative-semantics analysis could be found for this
-        term. Standard dictionary entries are available for the vast majority of vocabulary in the
-        Bible. Try selecting a word with curated comparative notes (indicated by a dotted
-        underline).
-      </p>
+      <AIComparisonsCallout aiSynthesisEnabled={aiSynthesisEnabled} onEnableAI={onEnableAI} />
     </section>
   );
 }
@@ -419,12 +496,12 @@ function EmptyState({ onCollapse }: { onCollapse?: () => void }) {
       <img
         src={logoIcon}
         alt="Why This Word"
-        className="h-12 w-12 object-contain opacity-25 dark:opacity-40 mb-4"
+        className="mb-4 h-12 w-12 object-contain opacity-25 dark:opacity-40"
       />
-      <h3 className="mt-2 font-serif text-lg text-foreground">Click a word</h3>
+      <h3 className="mt-2 font-serif text-lg text-foreground">Why this word?</h3>
       <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-        Select a word in the verse to open its lexical entry, semantic neighbours, and a reflection
-        on what shifts if it were swapped for a near-synonym.
+        Select a word in the verse to see nearby terms the author could have used instead — and what
+        would change if one replaced the other.
       </p>
     </aside>
   );

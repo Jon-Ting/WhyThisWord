@@ -1,19 +1,65 @@
 // Public GNT corpus data API. Components import only from here.
 import booksIndex from "./data/books.json";
-import { analyses } from "./mock/analyses";
-import type { Passage, Verse, WordAnalysis } from "./types";
+import seedRaw from "./data/analyses-seed.json";
+import { analyses as greekAnalyses } from "./mock/analyses";
+import { hebrewAnalyses } from "./mock/analyses-hebrew";
+import { wordAnchors } from "./mock/anchors";
+import type { WordAnchor } from "./mock/anchors";
+import type { AnalysisProvenance, Passage, PassageSources, Verse, WordAnalysis } from "./types";
 import { findNeighboursByLemma } from "./louw-nida";
 import { findExamplesInCorpus } from "./concordance";
 
 export { findNeighboursByLemma } from "./louw-nida";
 export { findExamplesInCorpus } from "./concordance";
+export type { WordAnchor } from "./mock/anchors";
+
+/** Every curated comparison: Greek New Testament plus Hebrew Bible. */
+const analyses: Record<string, Omit<WordAnalysis, "provenance">> = {
+  ...greekAnalyses,
+  ...hebrewAnalyses,
+};
+
+/**
+ * Analyses pre-generated ahead of time and shipped with the app. These resolve
+ * without an API key, so frequently consulted words always show a comparison.
+ * Refill with `bun scripts/pregenerate-analyses.ts`.
+ */
+const seedAnalyses = seedRaw as unknown as Record<
+  string,
+  Omit<WordAnalysis, "provenance"> & { generatedAt?: string }
+>;
+
+/**
+ * Hebrew pointing can arrive with combining marks in a different order than a
+ * hand-written key (e.g. bet + dagesh + qamats vs bet + qamats + dagesh).
+ * Comparing consonants only keeps curated lookups stable across sources.
+ */
+function lemmaKey(lemma: string): string {
+  const nfc = lemma.normalize("NFC").trim();
+  return /[\u0590-\u05FF]/.test(nfc) ? nfc.replace(/[\u0591-\u05C7]/g, "") : nfc;
+}
+
+const curatedByKey = new Map(
+  Object.entries(analyses).map(([lemma, analysis]) => [lemmaKey(lemma), analysis] as const),
+);
+
+const seededByKey = new Map(
+  Object.entries(seedAnalyses).map(([lemma, analysis]) => [lemmaKey(lemma), analysis] as const),
+);
+
+const anchorsByKey = new Map(
+  Object.entries(wordAnchors).map(([lemma, anchor]) => [lemmaKey(lemma), anchor] as const),
+);
 
 export type {
   Passage,
+  PassageSources,
   Verse,
   WordAnalysis,
+  AnalysisProvenance,
   CorpusToken,
   SemanticNeighbour,
+  TextSourceMetadata,
   UsageExample,
 } from "./types";
 
@@ -32,6 +78,74 @@ export interface PassageSearchResult {
   ref: string;
   title: string;
   description: string;
+}
+
+export const provenanceLabels = {
+  curated: "Curated analysis",
+  ai: "AI-generated analysis",
+  cache: "Cached AI analysis",
+  lexicon: "Lexicon entry",
+} as const;
+
+const analysisSources = {
+  curated: "Why This Word curated comparison dataset (src/lib/corpus/mock/analyses.ts)",
+  ai: "Configured Gemini model via Why This Word synthesis prompt",
+  cache: "Why This Word AI analysis cache",
+  lexicon:
+    "Repository lexicon dataset with Strong's-derived entries and Louw-Nida enrichment where available",
+} as const;
+
+const textSourceByLanguage: Record<"greek" | "hebrew", PassageSources> = {
+  greek: {
+    original: {
+      label: "SBLGNT / MorphGNT",
+      source: "MorphGNT SBLGNT ingestion script",
+      licence: "Repository licence verification pending",
+      verification: "pending",
+    },
+    english: {
+      label: "WEB via getBible",
+      source: "getBible API in scripts/ingest-corpus.js",
+      licence:
+        "World English Bible public-domain status via upstream provider; verify before publication",
+      verification: "pending",
+    },
+  },
+  hebrew: {
+    original: {
+      label: "OSHB MorphHB",
+      source: "Open Scriptures MorphHB ingestion script",
+      licence: "Repository licence verification pending",
+      verification: "pending",
+    },
+    english: {
+      label: "WEB via getBible",
+      source: "getBible API in scripts/ingest-ot.ts",
+      licence:
+        "World English Bible public-domain status via upstream provider; verify before publication",
+      verification: "pending",
+    },
+  },
+};
+
+function getPassageSources(language: "greek" | "hebrew"): PassageSources {
+  return textSourceByLanguage[language];
+}
+
+function withProvenance(
+  analysis: Omit<WordAnalysis, "provenance">,
+  kind: AnalysisProvenance["kind"],
+  generatedAt?: string,
+): WordAnalysis {
+  return {
+    ...analysis,
+    provenance: {
+      kind,
+      label: provenanceLabels[kind],
+      source: analysisSources[kind],
+      generatedAt,
+    },
+  };
 }
 
 export interface ParsedReference {
@@ -358,13 +472,17 @@ async function loadSingleChapter(
       }
     }
 
+    const sources = getPassageSources(bookMetadata.language);
+    const versesWithSources = verses.map((verse) => ({ ...verse, sources }));
+
     return {
       id: originalId ?? `${bookId}-${chapterNum}`,
       ref,
       title: chapterData.name,
       description: `Original language text of ${chapterData.name} Chapter ${chapterNum} with grammatical morphology analysis.`,
-      verses,
+      verses: versesWithSources,
       language: bookMetadata.language,
+      sources,
     };
   } catch (err) {
     console.error(
@@ -461,13 +579,17 @@ async function loadMultiChapterRange(
     id += `-${endVerse}`;
   }
 
+  const sources = getPassageSources(bookMetadata.language);
+  const versesWithSources = allVerses.map((verse) => ({ ...verse, sources }));
+
   return {
     id,
     ref,
     title: bookMetadata.name,
     description: `Original language text of ${ref} with grammatical morphology analysis.`,
-    verses: allVerses,
+    verses: versesWithSources,
     language: bookMetadata.language,
+    sources,
   };
 }
 
@@ -504,12 +626,21 @@ export async function getWordAnalysis(
   const normalizedLemma = lemma.normalize("NFC").trim();
 
   // 1. Check if a curated, contrastive analysis exists in the mock database
-  if (analyses[normalizedLemma]) {
+  const curated = curatedByKey.get(lemmaKey(normalizedLemma));
+  if (curated) {
     console.log(`[Analysis] Curated HIT for lemma: ${normalizedLemma}`);
-    return analyses[normalizedLemma];
+    return withProvenance(curated, "curated");
   }
 
-  // 2. If context is provided and AI is not disabled, try retrieving/generating via Gemini & cache
+  // 2. Pre-generated analyses shipped with the app (no API key required)
+  const seeded = seededByKey.get(lemmaKey(normalizedLemma));
+  if (seeded) {
+    console.log(`[Analysis] Pre-generated HIT for lemma: ${normalizedLemma}`);
+    const { generatedAt, ...rest } = seeded;
+    return withProvenance(rest, "cache", generatedAt);
+  }
+
+  // 3. If context is provided and AI is not disabled, try retrieving/generating via Gemini & cache
   if (context && !options?.disableAI) {
     console.log(`[Analysis] No curated entry for ${normalizedLemma}. Attempting AI synthesis...`);
     try {
@@ -525,7 +656,7 @@ export async function getWordAnalysis(
         const cached = await getCachedAnalysis(normalizedLemma, context.ref);
         if (cached) {
           console.log(`[Analysis] Local cache HIT for ${normalizedLemma} @ ${context.ref}`);
-          return cached;
+          return withProvenance(cached, "cache", cached.provenance?.generatedAt);
         }
         console.log(`[Analysis] Local cache MISS for ${normalizedLemma} @ ${context.ref}`);
 
@@ -536,8 +667,9 @@ export async function getWordAnalysis(
           context.sourceText,
           context.language || "greek",
         );
-        await setCachedAnalysis(normalizedLemma, context.ref, generated);
-        return generated;
+        const generatedWithProvenance = withProvenance(generated, "ai", new Date().toISOString());
+        await setCachedAnalysis(normalizedLemma, context.ref, generatedWithProvenance);
+        return generatedWithProvenance;
       }
 
       // If running in browser or SSR runtime, execute standard Server Function RPC
@@ -554,7 +686,7 @@ export async function getWordAnalysis(
       });
       if (result) {
         console.log(`[Analysis] Server function returned result for ${normalizedLemma}`);
-        return result;
+        return withProvenance(result.analysis, result.kind, result.generatedAt);
       }
       console.warn(`[Analysis] Server function returned empty for ${normalizedLemma}`);
     } catch (err) {
@@ -565,7 +697,7 @@ export async function getWordAnalysis(
     }
   }
 
-  // 3. Fall back to standard dictionary definition (Abbott-Smith / Strong's)
+  // 4. Fall back to standard dictionary definition (Abbott-Smith / Strong's)
   console.log(`[Analysis] Falling back to lexicon for ${normalizedLemma}`);
   try {
     const lexicon = (await import("./data/lexicon.json").then((m) => m.default || m)) as Record<
@@ -573,19 +705,21 @@ export async function getWordAnalysis(
       unknown
     >;
     const cleanLemma = normalizedLemma.toLowerCase();
-    const fallback = lexicon[cleanLemma] as WordAnalysis;
+    const fallback = lexicon[cleanLemma] as Omit<WordAnalysis, "provenance">;
 
     if (fallback) {
       console.log(`[Analysis] Lexicon HIT for ${normalizedLemma}`);
-      const result = { ...fallback } as WordAnalysis;
+      const result = { ...fallback };
 
       // Inject Louw-Nida domains
       if (result.strongs) {
         try {
-          const lnData = await import("./data/louw-nida.json").then((m) => m.default || m);
-          const domainNames = await import("./data/louw-nida-domains.json").then(
+          const lnData = (await import("./data/louw-nida.json").then((m) => m.default || m)) as {
+            strongToLn: Record<string, string[]>;
+          };
+          const domainNames = (await import("./data/louw-nida-domains.json").then(
             (m) => m.default || m,
-          );
+          )) as Record<string, string>;
           const lnCodes = lnData.strongToLn[result.strongs] || [];
 
           const uniqueDomains = new Set<string>();
@@ -605,7 +739,9 @@ export async function getWordAnalysis(
       if (!result.neighbours || result.neighbours.length === 0) {
         const lnLemmas = await findNeighboursByLemma(normalizedLemma);
         result.neighbours = lnLemmas.slice(0, 5).map((l) => {
-          const entry = lexicon[l] || lexicon[l.toLowerCase()];
+          const entry = (lexicon[l] || lexicon[l.toLowerCase()]) as
+            | { translit?: string; shortDef?: string }
+            | undefined;
           return {
             lemma: l,
             translit: entry?.translit || l,
@@ -619,7 +755,7 @@ export async function getWordAnalysis(
         result.examples = await findExamplesInCorpus(normalizedLemma, 3, context?.ref);
       }
 
-      return result;
+      return withProvenance(result, "lexicon");
     }
   } catch (err) {
     console.error(`[Analysis] Failed to load lexicon fallback for ${normalizedLemma}:`, err);
@@ -629,9 +765,62 @@ export async function getWordAnalysis(
   return undefined;
 }
 
-// Synchronously check if a Greek lemma has a curated, contrastive analysis
+// Synchronously check if a lemma has a curated, contrastive analysis
 export function hasCuratedAnalysis(lemma: string): boolean {
   if (!lemma) return false;
-  const normalizedLemma = lemma.normalize("NFC").trim();
-  return !!analyses[normalizedLemma];
+  return curatedByKey.has(lemmaKey(lemma));
+}
+
+export interface WordComparisonSummary {
+  lemma: string;
+  translit: string;
+  glosses: string[];
+  shortDef: string;
+  language: "greek" | "hebrew";
+  /** Neighbours with a worked distinction or swap note. */
+  comparisonCount: number;
+  /** "curated" is hand-written; "prepared" was generated ahead of time. */
+  source: "curated" | "prepared";
+  /** Verse where this word can be opened in the reader, when one is prepared. */
+  anchor?: WordAnchor;
+}
+
+const HEBREW_SCRIPT = /[\u0590-\u05FF]/;
+
+function toComparisonSummary(
+  key: string,
+  analysis: Omit<WordAnalysis, "provenance">,
+  source: "curated" | "prepared",
+): WordComparisonSummary {
+  return {
+    lemma: analysis.lemma,
+    translit: analysis.translit,
+    glosses: analysis.glosses,
+    shortDef: analysis.shortDef,
+    language: HEBREW_SCRIPT.test(key) ? "hebrew" : "greek",
+    comparisonCount: (analysis.neighbours ?? []).filter((n) => n.distinction || n.ifReplaced)
+      .length,
+    source,
+    anchor: anchorsByKey.get(lemmaKey(key)),
+  };
+}
+
+/** Every word that has a prepared comparison, for the browsable word index. */
+export function listWordsWithComparisons(): WordComparisonSummary[] {
+  const summaries = Object.entries(analyses).map(([key, analysis]) =>
+    toComparisonSummary(key, analysis, "curated"),
+  );
+
+  const curatedKeys = new Set(Object.keys(analyses).map(lemmaKey));
+  for (const [key, analysis] of Object.entries(seedAnalyses)) {
+    if (curatedKeys.has(lemmaKey(key))) continue;
+    summaries.push(toComparisonSummary(key, analysis, "prepared"));
+  }
+
+  return summaries.sort(
+    (a, b) =>
+      a.language.localeCompare(b.language) ||
+      a.translit.localeCompare(b.translit) ||
+      a.lemma.localeCompare(b.lemma),
+  );
 }

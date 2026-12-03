@@ -13,11 +13,24 @@ export interface CorpusToken {
   punctuationAfter?: string;
 }
 
+export interface TextSourceMetadata {
+  label: string;
+  source?: string;
+  licence?: string;
+  verification: "verified" | "pending";
+}
+
+export interface PassageSources {
+  original: TextSourceMetadata;
+  english: TextSourceMetadata;
+}
+
 export interface Verse {
   ref: string; // e.g. "John 1:1"
   englishText: string;
   tokens: CorpusToken[];
   language?: Language;
+  sources?: PassageSources;
 }
 
 export interface Passage {
@@ -27,6 +40,7 @@ export interface Passage {
   description: string;
   verses: Verse[];
   language?: Language;
+  sources: PassageSources;
 }
 
 export interface SemanticNeighbour {
@@ -48,6 +62,13 @@ export interface UsageExample {
   note?: string;
 }
 
+export interface AnalysisProvenance {
+  kind: "curated" | "ai" | "cache" | "lexicon";
+  label: string;
+  source?: string;
+  generatedAt?: string;
+}
+
 export interface WordAnalysis {
   lemma: string;
   translit: string;
@@ -55,8 +76,10 @@ export interface WordAnalysis {
   morphSummary: string;
   glosses: string[];
   shortDef: string;
+  strongs?: string; // Strong's number, when the entry is keyed to one
   domains?: string[]; // Louw-Nida domain names
   frequency?: number; // Total count in NT
   neighbours: SemanticNeighbour[];
   examples: UsageExample[];
+  provenance: AnalysisProvenance;
 }
