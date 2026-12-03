@@ -45,3 +45,6 @@ dist-ssr
 .continue/
 .qodo/
 
+
+# Lockfile (Bun is the package manager of record)
+package-lock.json

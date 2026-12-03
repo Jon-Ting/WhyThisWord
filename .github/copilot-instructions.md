@@ -22,4 +22,4 @@ Agent behavior
 - Link to existing docs rather than copying them.
 - Avoid changing brand assets or visual design without explicit approval.
 
-If you need more context or a larger plan, refer to [AGENTS.md](../AGENTS.md) and [ROADMAP.md](../ROADMAP.md).
+If you need more context or a larger plan, refer to [AGENTS.md](../AGENTS.md) and [docs/roadmap.md](../docs/roadmap.md).
