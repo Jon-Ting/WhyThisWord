@@ -17,6 +17,7 @@ See the top-level README for environment notes and rationale: [README.md](README
 - `src/` — application source (components, hooks, lib, routes)
 - `src/components/` — UI components and `src/components/ui/` primitives
 - `src/lib/` — utilities, analysis, and corpus mock data
+- `docs/` — roadmap, implementation plans, onboarding, and project brief
 - `vite.config.ts`, `wrangler.jsonc` — build and Cloudflare deployment settings
 - `package.json` — scripts and developer-facing commands
 
@@ -31,7 +32,7 @@ See the top-level README for environment notes and rationale: [README.md](README
 ## Recommended agent behavior
 
 - Prefer small, focused edits. Change the minimal set of files necessary.
-- Link to existing docs (README.md, ROADMAP.md) rather than copying content.
+- Link to existing docs in `docs/` (e.g. `docs/roadmap.md`) rather than copying content.
 - Run `npm run lint` and `npm run format` locally before proposing large PRs.
 - Avoid modifying brand assets or visual design without explicit approval.
 
