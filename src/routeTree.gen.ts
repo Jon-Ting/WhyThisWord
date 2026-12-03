@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WordsRouteImport } from './routes/words'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ReaderRefRouteImport } from './routes/reader.$ref'
 
+const WordsRoute = WordsRouteImport.update({
+  id: '/words',
+  path: '/words',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -32,35 +38,46 @@ const ReaderRefRoute = ReaderRefRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/words': typeof WordsRoute
   '/reader/$ref': typeof ReaderRefRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/words': typeof WordsRoute
   '/reader/$ref': typeof ReaderRefRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/words': typeof WordsRoute
   '/reader/$ref': typeof ReaderRefRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/reader/$ref'
+  fullPaths: '/' | '/about' | '/words' | '/reader/$ref'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/reader/$ref'
-  id: '__root__' | '/' | '/about' | '/reader/$ref'
+  to: '/' | '/about' | '/words' | '/reader/$ref'
+  id: '__root__' | '/' | '/about' | '/words' | '/reader/$ref'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  WordsRoute: typeof WordsRoute
   ReaderRefRoute: typeof ReaderRefRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/words': {
+      id: '/words'
+      path: '/words'
+      fullPath: '/words'
+      preLoaderRoute: typeof WordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  WordsRoute: WordsRoute,
   ReaderRefRoute: ReaderRefRoute,
 }
 export const routeTree = rootRouteImport

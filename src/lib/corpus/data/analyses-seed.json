@@ -1,0 +1,418 @@
+{
+  "ἀλήθεια": {
+    "lemma": "ἀλήθεια",
+    "translit": "alētheia",
+    "pronunciation": "/aˈleː.thei.a/",
+    "morphSummary": "Noun, Feminine, Accusative, Singular",
+    "glosses": [
+      "truth",
+      "dependability",
+      "reality"
+    ],
+    "shortDef": "In this context, it may suggest the reliable revelation and faithfulness of God manifested concretely in the person of Jesus Christ, often echoing the Old Testament concept of steadfast love and reliability (chesed/emet).",
+    "neighbours": [
+      {
+        "lemma": "πίστις",
+        "translit": "pistis",
+        "overlap": "Both terms can relate to reliability, faithfulness, and the trustworthiness of a divine revelation or relationship.",
+        "distinction": "Pistis often emphasizes the human response of faith or subjective trust, whereas alētheia tends to focus on the objective reality or the faithful character of what is revealed.",
+        "typicalUsage": "Frequently used throughout the Pauline corpus and Gospels to denote the act of believing or the body of Christian faith.",
+        "implication": "The author's use of alētheia may highlight the objective manifestation of divine reality in the flesh rather than merely the subjective human response.",
+        "ifReplaced": "Replacing alētheia with pistis could shift the nuance toward 'grace and faithfulness/trust,' potentially emphasizing the relational fidelity of the Son rather than the ontological/revelatory reality of truth."
+      },
+      {
+        "lemma": "φανέρωσις",
+        "translit": "phanerōsis",
+        "overlap": "Both concepts can point toward the making visible or bringing to light of something previously hidden.",
+        "distinction": "Phanerōsis explicitly emphasizes the act of manifestation or outward display, whereas alētheia focuses on the true, genuine nature of the reality being manifested.",
+        "typicalUsage": "Found sparingly in Pauline literature (e.g., 1 Corinthians 12:7, 2 Corinthians 4:2) regarding spiritual manifestations or the display of truth.",
+        "implication": "Selecting alētheia could suggest that what was revealed is not merely a display, but the profound, enduring reality of God's character.",
+        "ifReplaced": "Using phanerōsis might have overly emphasized the visible event of manifestation at the expense of the substantial content of divine truth."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "John 8:32",
+        "englishSnippet": "and you will know the truth, and the truth will set you free.",
+        "originalSnippet": "καὶ γνώσεσθε τὴν ἀλήθεια,, καὶ ἡ ἀλήθεια ἐλευθερώσει ὑμᾶς.",
+        "highlightLemma": "ἀλήθεια",
+        "note": "Here the term relates closely to liberating knowledge and revelation brought by Jesus."
+      },
+      {
+        "ref": "3 John 1:4",
+        "englishSnippet": "I have no greater joy than this, to hear that my children are walking in the truth.",
+        "originalSnippet": "μεζοτέραν τούτων οὐκ ἔχω χαράν, ἵνα ἀκούω τὰ ἐμὰ τέκνα ἐν τῇ ἀληθείᾳ περιπατοῦντα.",
+        "highlightLemma": "ἀληθείᾳ",
+        "note": "Demonstrates ethical and behavioral alignment with the Christian message."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:04.697Z"
+  },
+  "κύριος": {
+    "lemma": "κύριος",
+    "translit": "kyrios",
+    "pronunciation": "/ˈky.ri.os/",
+    "morphSummary": "Noun, Genitive, Masculine, Singular",
+    "glosses": [
+      "lord",
+      "master",
+      "owner",
+      "Sir"
+    ],
+    "shortDef": "In this specific Septuagint-dependent context (Isa 40:3), κύριος functions as the standard rendering of the divine name YHWH, designating the one whose path is being prepared.",
+    "neighbours": [
+      {
+        "lemma": "δεσπότης",
+        "translit": "despotēs",
+        "overlap": "Both lexemes can denote a master or one exercising absolute authority over subordinates or slaves.",
+        "distinction": "δεσπότης often emphasizes ownership and absolute, sometimes harsh, domestic authority, whereas κύριος has a broader range spanning polite address to sovereign majesty.",
+        "typicalUsage": "Found in contexts emphasizing absolute ownership or master-slave dynamics in the NT and wider Greek literature.",
+        "implication": "Using κύριος preserves the exact phrasing of the LXX citation of Isaiah 40:3, maintaining the specific covenantal and prophetic resonance rather than shifting toward a term highlighting absolute domestic mastership.",
+        "ifReplaced": "Replacing κύριος with δεσπότης might suggest a starker, more coercive master-slave dynamic, potentially obscuring the established prophetic idiom of the Isaianic quotation."
+      },
+      {
+        "lemma": "ἐπιστάτης",
+        "translit": "epistatēs",
+        "overlap": "Both can refer to someone in a position of oversight, authority, or leadership.",
+        "distinction": "ἐπιστάτης typically denotes a commander, superintendent, or teacher (frequently used by Luke for Jesus as 'Master'), lacking the broader metaphysical and divine royal weight of κύριος.",
+        "typicalUsage": "Particularly common in Luke-Acts for direct addresses to Jesus by his disciples in a supervisory or directorial sense.",
+        "implication": "The author prefers κύριος here to align with the prophetic scriptural tradition of the LXX, where YHWH is designated, rather than an operational supervisor term.",
+        "ifReplaced": "If ἐπιστάτης were used, the text might read more like a technical designation for a human director or teacher, diminishing the transcendent, divine identity associated with the voice in the wilderness."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "Matthew 3:3",
+        "englishSnippet": "Prepare the way of the Lord, make his paths straight.",
+        "originalSnippet": "ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.",
+        "highlightLemma": "κυρίου",
+        "note": "Synoptic parallel employing the same Isaianic quotation and lexeme."
+      },
+      {
+        "ref": "Isaiah 40:3 (LXX)",
+        "englishSnippet": "Prepare the way of the Lord; make straight in the desert a highway for our God.",
+        "originalSnippet": "ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους τοῦ θεοῦ ἡμῶν.",
+        "highlightLemma": "κυρίου",
+        "note": "The foundational Septuagint text echoed in John 1:23."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:08.580Z"
+  },
+  "κόσμος": {
+    "lemma": "κόσμος",
+    "translit": "kosmos",
+    "pronunciation": "/ˈkos.mos/",
+    "morphSummary": "Noun, Masculine, Nominative, Singular",
+    "glosses": [
+      "world",
+      "universe",
+      "earthly domain",
+      "human humanity"
+    ],
+    "shortDef": "In John 1:10, κόσμος primarily refers to the created human order and inhabited realm that was brought into existence through the Logos yet remained estranged from Him.",
+    "neighbours": [
+      {
+        "lemma": "γῆ",
+        "translit": "gē",
+        "overlap": "Both terms can denote the physical earth or physical creation as opposed to the heavenly realm.",
+        "distinction": "γῆ often emphasizes the physical terrain, soil, or literal land mass, whereas κόσμος frequently carries a broader cosmic or anthropocentric sociological nuance.",
+        "typicalUsage": "Found extensively throughout the LXX and NT to describe the ground, the physical earth, or specific geographical regions.",
+        "implication": "Using κόσμος rather than γῆ may suggest a focus on the moral and relational order of humanity rather than merely the physical globe.",
+        "ifReplaced": "If γῆ were used, the sentence might sound more like a physical presence on the dirt of the planet, potentially losing the broader theological weight regarding the created order and human society."
+      },
+      {
+        "lemma": "οἰκουμένη",
+        "translit": "oikoumenē",
+        "overlap": "Both terms can designate the inhabited world or the sphere of human habitation.",
+        "distinction": "οἰκουμένη specifically denotes the inhabited earth, often with political or geopolitical undertones (the Roman world), while κόσμος is more comprehensive, encompassing the entire universe and the moral order of mankind.",
+        "typicalUsage": "Frequently employed in historical and political contexts in the NT and LXX to refer to the Roman Empire or the populated world.",
+        "implication": "The selection of κόσμος may allow the author to encompass not just the inhabited political sphere, but the totality of creation and rebellious humanity in relation to its Maker.",
+        "ifReplaced": "If οἰκουμένη had been chosen, the reader might picture a more localized geopolitical setting rather than the universal cosmic scope intended in the Johannine prologue."
+      },
+      {
+        "lemma": "αἰών",
+        "translit": "aiōn",
+        "overlap": "Both words can be used to describe the present worldly system in opposition to the divine realm.",
+        "distinction": "αἰών primarily emphasizes duration, an age, or the temporal framework of a system, whereas κόσμος generally highlights the spatial and ordered arrangement of the universe or society.",
+        "typicalUsage": "Common in eschatological contexts to denote 'this age' versus 'the age to come'.",
+        "implication": "The author likely preferred κόσμος to emphasize the ontological creation and existence of the realm rather than merely focusing on the temporal passing of an age.",
+        "ifReplaced": "Replacing κόσμος with αἰών would shift the emphasis heavily toward the temporal epoch, subtly altering the perspective from a created spatial domain to a temporal duration."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "John 3:16",
+        "englishSnippet": "For God so loved the world...",
+        "originalSnippet": "Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον...",
+        "highlightLemma": "κόσμον",
+        "note": "Demonstrates the Johannine usage of the term to encompass humanity in need of divine redemption."
+      },
+      {
+        "ref": "Romans 1:20",
+        "englishSnippet": "For since the creation of the world his invisible attributes...",
+        "originalSnippet": "τὰ γὰρ ἀόρατα αὐτοῦ ἀπὸ κτίσεως κόσμου τοῖς ποιήμασιν νοούμενα καθορᾶται...",
+        "highlightLemma": "κόσμου",
+        "note": "Refers to the physical creation and ordered universe accessible to human observation."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:12.574Z"
+  },
+  "ζωή": {
+    "lemma": "ζωή",
+    "translit": "zōē",
+    "pronunciation": "/zɔː.ě/",
+    "morphSummary": "Noun, Nominative, Feminine, Singular",
+    "glosses": [
+      "life",
+      "vitality",
+      "existence"
+    ],
+    "shortDef": "In John 1:4, ζωή often denotes the absolute, foundational principle of divine and spiritual existence inherent in the Logos.",
+    "neighbours": [
+      {
+        "lemma": "ψυχή",
+        "translit": "psychē",
+        "overlap": "Both terms can refer to human existence, animation, or the breath of life.",
+        "distinction": "ψυχή often emphasizes the seat of human soul, breath, or individual mortal existence, whereas ζωή in Johannine literature frequently leans toward transcendental, divine existence.",
+        "typicalUsage": "Common throughout the NT for physical life or the human soul/self.",
+        "implication": "Using ζωή rather than ψυχή may suggest that the author is pointing to an objective, cosmic, or divine quality of existence rather than merely individual human animation.",
+        "ifReplaced": "If ψυχή were used, the text might read more anthropologically, emphasizing human soul-life rather than the ontological, divine life residing in the Logos."
+      },
+      {
+        "lemma": "ζάω",
+        "translit": "zaō",
+        "overlap": "Both are etymologically related roots conveying the concept of living or possessing life.",
+        "distinction": "ζάω is a verb denoting the action or state of living, while ζωή is the substantive noun representing the abstract quality or entity of life itself.",
+        "typicalUsage": "ζάω occurs frequently across the NT to describe the ongoing state of being alive physically or spiritually.",
+        "implication": "The nominal form ζωή allows the author to treat 'life' almost as an independent, substantive reality that was 'in him' and functioned as 'the light', rather than merely describing the Logos as 'living'.",
+        "ifReplaced": "If the verb ζάω had been utilized (e.g., 'in him was living'), it would shift the grammatical focus toward an ongoing action rather than presenting life as an essential substance or property."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "John 11:25",
+        "englishSnippet": "Jesus said to her, 'I am the resurrection and the life.'",
+        "originalSnippet": "εἶπεν αὐτῇ ὁ Ἰησοῦς· ἐγώ εἰμι ἡ ἀνάστασις καὶ ἡ ζωή·",
+        "highlightLemma": "ζωή",
+        "note": "Here, Jesus identifies himself as the embodiment of life in a soteriological context."
+      },
+      {
+        "ref": "1 John 1:2",
+        "englishSnippet": "and the life was made manifest, and we have seen it...",
+        "originalSnippet": "καὶ ἡ ζωὴ ἐφανερώθη, καὶ ἑωράκαμεν καὶ μαρτυροῦμεν...",
+        "highlightLemma": "ζωή",
+        "note": "Reflects a similar Johannine equation of the eternal life with the divine manifestation."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:15.561Z"
+  },
+  "עָשָׂה": {
+    "lemma": "עָשָׂה",
+    "translit": "ʿāśāh",
+    "pronunciation": "/ʕaːˈʃaː/",
+    "morphSummary": "Verb, Qal, Wayyiqtol (Imperfect consecutive), 3ms",
+    "glosses": [
+      "to make",
+      "to do",
+      "to fashion",
+      "to produce"
+    ],
+    "shortDef": "In the context of Genesis 1:7, it denotes the active fashioning, production, or constituting of the expanse (raqia) by God.",
+    "neighbours": [
+      {
+        "lemma": "בָּרָא",
+        "translit": "bārāʾ",
+        "overlap": "Both verbs can denote divine creative activity with God as the subject.",
+        "distinction": "bārāʾ is often thought by scholars to reserve divine agency exclusively without focusing on material, whereas ʿāśāh frequently allows for fashioning, working with, or constituting something, sometimes with a broader range of making or doing.",
+        "typicalUsage": "Found frequently in foundational creation contexts as well as general divine and human productivity throughout the Hebrew Bible.",
+        "implication": "The author's use of ʿāśāh here may suggest a focus on the structural fashioning or organizing of the cosmic expanse rather than ex nihilo origination, which is often (though debatedly) associated with bārāʾ.",
+        "ifReplaced": "If bārāʾ had been used, it might have emphasized the absolute initiation or ontological bringing-into-being of the expanse, potentially downplaying the sense of structural arrangement or fashioning often conveyed by ʿāśāh."
+      },
+      {
+        "lemma": "יָצַר",
+        "translit": "yāṣar",
+        "overlap": "Both verbs pertain to the forming or making of an object or entity.",
+        "distinction": "yāṣar carries a distinct nuance of fashioning like a potter (from which the noun yôṣēr derives), emphasizing shaping or molding.",
+        "typicalUsage": "Often used for the forming of human beings, physical objects, or specific creation elements where a tangible shaping process is envisioned.",
+        "implication": "Choosing ʿāśāh over yāṣar may avoid overly anthropomorphic imagery of molding clay, favoring a broader term for enacting, producing, or establishing the expanse.",
+        "ifReplaced": "If yāṣar had been chosen, the imagery might lean more toward a potter shaping clay, introducing a tactile nuance to the creation of the cosmic expanse."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "Genesis 1:31",
+        "englishSnippet": "And God saw everything that he had made, and behold, it was very good.",
+        "originalSnippet": "וַיַּרְא אֱלֹהִים אֶת־כָּל־אֲשֶׁר עָשָׂה וְהִנֵּה־טוֹב מְאֹד",
+        "highlightLemma": "עָשָׂה",
+        "note": "Refers broadly to the completed creative output and products of divine action."
+      },
+      {
+        "ref": "Genesis 2:2",
+        "englishSnippet": "And on the seventh day God finished his work that he had done...",
+        "originalSnippet": "וְיַכַל אֱלֹהִים בַּיּוֹם הַשְּׁבִיעִי מְלַאכְתּוֹ אֲשֶׁר עָשָׂה",
+        "highlightLemma": "עָשָׂה",
+        "note": "Highlights the work of fashioning and production undertaken during the creation week."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:19.436Z"
+  },
+  "לֵב": {
+    "lemma": "לֵב",
+    "translit": "lēv",
+    "pronunciation": "/lev/",
+    "morphSummary": "Noun, masculine, singular, with 3ms pronominal suffix",
+    "glosses": [
+      "heart",
+      "mind",
+      "inner self",
+      "will"
+    ],
+    "shortDef": "In Genesis 6:5, lēv denotes the inner seat of human consciousness, including intellect, imagination, and moral volition.",
+    "neighbours": [
+      {
+        "lemma": "כֶּלֶה",
+        "translit": "kele",
+        "overlap": "Both terms can refer to the inner organs or the interior life of a person.",
+        "distinction": "Kele specifically refers to the kidneys, often associated with deep emotions and affective promptings, whereas lēv has a much broader scope encompassing cognition and decision-making.",
+        "typicalUsage": "Often found in poetic and legal texts when addressing inner moral tests or visceral emotional reactions.",
+        "implication": "Selecting lēv rather than a term for kidneys may suggest an emphasis on the overarching, deliberate seat of human thought and scheming rather than purely visceral or emotional impulses.",
+        "ifReplaced": "If a term for kidneys had been chosen, the verse might have read with a stronger emphasis on raw, visceral emotion rather than the comprehensive moral faculty of the mind."
+      },
+      {
+        "lemma": "רוּחַ",
+        "translit": "rūaḥ",
+        "overlap": "Both can designate the non-material, internal driving force of human existence.",
+        "distinction": "Rūaḥ often emphasizes breath, wind, or a dynamic spiritual disposition/mood imparted or energized, whereas lēv focuses more steadily on the enduring psychological and intellectual center.",
+        "typicalUsage": "Widespread throughout the Hebrew Bible for disposition, vital breath, and divine inspiration.",
+        "implication": "The author likely preferred lēv to capture the structured, calculating nature of the imagination ('every imagination of the thoughts') rather than a volatile disposition.",
+        "ifReplaced": "Replacing lēv with rūaḥ might have framed human evil more as a shifting spiritual mood or temporary breath rather than deeply seated, structured thought patterns."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "Genesis 8:21",
+        "englishSnippet": "the intent of man's heart is evil from his youth",
+        "originalSnippet": "וְיֵצֶר לֵב הָאָדָם רַע מִנְּעֻרָיו",
+        "highlightLemma": "לֵב",
+        "note": "A direct thematic parallel to Genesis 6:5, using the same lexical pairing regarding the post-flood human condition."
+      },
+      {
+        "ref": "Proverbs 4:23",
+        "englishSnippet": "Keep your heart with all vigilance, for from it flow the springs of life.",
+        "originalSnippet": "מִכָּל מִשְׁמָר נְצֹר לִבֶּךָ כִּי ממנו תוֹצְאוֹת חַיִּים",
+        "highlightLemma": "לִבֶּךָ",
+        "note": "Illustrates the conceptualization of the heart as the foundational source of human output and direction."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:22.917Z"
+  },
+  "שָׁמַע": {
+    "lemma": "שָׁמַע",
+    "translit": "shama'",
+    "pronunciation": "/ʃaˈmaʕ/",
+    "morphSummary": "Verb, Qal, Imperative, Masculine, Singular",
+    "glosses": [
+      "hear",
+      "listen",
+      "heed",
+      "obey"
+    ],
+    "shortDef": "To perceive sound with the ear, often implying cognitive processing, emotional response, and subsequent behavioral compliance.",
+    "neighbours": [
+      {
+        "lemma": "אֲזִין",
+        "translit": "azin",
+        "overlap": "Both verbs can relate to the act of audition and receiving verbal communication.",
+        "distinction": "Azin is a Hhiphil form meaning to give ear or incline the ear, often restricted to poetic or elevated prophetic discourse.",
+        "typicalUsage": "Frequently found in poetic literature such as Deuteronomy 32, Psalms, and Job.",
+        "implication": "The author of Deuteronomy 6:4 likely preferred shama' for its direct, foundational imperative force suited for a core theological confession, rather than the more stylized or poetic azin.",
+        "ifReplaced": "Rendering it with azin might have shifted the tone to sound more exclusively poetic or hortatory rather than a direct, binding communal command."
+      },
+      {
+        "lemma": "קָשַׁב",
+        "translit": "qashav",
+        "overlap": "Both pertain to directing sensory attention toward an auditory stimulus.",
+        "distinction": "Qashav specifically emphasizes the physical act of straining or listening closely, often translated as 'attend' or 'pay attention'.",
+        "typicalUsage": "Widely distributed across prophetic warnings and wisdom literature to call for focused attention.",
+        "implication": "Shama' carries a broader semantic range that moves fluidly from mere hearing to actual covenantal obedience, making it more comprehensive for the Shema.",
+        "ifReplaced": "Using qashav could have narrowed the focus primarily to the act of paying close attention, potentially obscuring the inherent call to responsive obedience."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "Deuteronomy 9:1",
+        "englishSnippet": "Hear, O Israel: you are to pass over the Jordan today...",
+        "originalSnippet": "שְׁמַ֣ע יִשְׂרָאֵ֗ל אַתָּ֨ה עֹבֵ֥ר הַיּוֹם֙ אֶת־הַיַּרְדֵּ֔ן",
+        "highlightLemma": "שְׁמַע",
+        "note": "Utilized similarly as an introductory imperative commanding the attention of the Israelite community before an important discourse."
+      },
+      {
+        "ref": "1 Kings 8:30",
+        "englishSnippet": "And listen to the plea of your servant and of your people Israel...",
+        "originalSnippet": "וְשָׁמַעְתָּ֞ אֶל־תְּחִנַּ֤ת עַבְדְּךָ֙ וְעַמְּךָ֣ יִשְׂרָאֵ֔ל",
+        "highlightLemma": "וְשָׁמַעְתָּ֞",
+        "note": "Demonstrates the theological extension of the lemma, where divine hearing implies attentive response and action."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:26.707Z"
+  },
+  "עוֹלָם": {
+    "lemma": "עוֹלָם",
+    "translit": "ʿōlām",
+    "pronunciation": "/ʕoːˈlaːm/",
+    "morphSummary": "Noun, Masculine, Singular",
+    "glosses": [
+      "eternity",
+      "perpetuity",
+      "world",
+      "duration"
+    ],
+    "shortDef": "In Ecclesiastes 3:11, 'ōlām appears to denote an intuitive sense of endless duration or the vast, encompassing horizon of time, placed by God into the human heart.",
+    "neighbours": [
+      {
+        "lemma": "נֶצַח",
+        "translit": "neṣaḥ",
+        "overlap": "Both terms can denote enduring time, perpetuity, or unending duration.",
+        "distinction": "Neṣaḥ often leans toward 'endurance', 'glory', or the relentless victory of a process, whereas ʿōlām is more fundamentally about an indefinite expanse or age.",
+        "typicalUsage": "Frequently found in poetic and prophetic literature regarding God's enduring dominion or human despair.",
+        "implication": "Selecting ʿōlām may suggest a panoramic, cosmic horizon of time inherent to human consciousness, rather than merely an unyielding persistence.",
+        "ifReplaced": "Replacing ʿōlām with neṣaḥ might shift the nuance toward relentless, unyielding persistence rather than a mysterious, overarching sense of the ages or eternity."
+      },
+      {
+        "lemma": "חֶלֶד",
+        "translit": "ḥeled",
+        "overlap": "Both can relate to temporal existence and the duration of human life.",
+        "distinction": "Ḥeled specifically points to fleeting 'lifetime', 'worldliness', or the transient duration of mortal existence, whereas ʿōlām stretches toward the boundless.",
+        "typicalUsage": "Poetic texts (e.g., Psalms and Job) describing the frailty of human life.",
+        "implication": "ʿōlām offers a stark contrast with the ephemeral nature of human life by introducing a transcendent horizon that dwarfs human comprehension.",
+        "ifReplaced": "If ḥeled were used, the phrase might imply God has placed mere 'transient worldly existence' or 'fleeting life span' into their hearts, altering the theological weight from timeless longing to existential weariness."
+      },
+      {
+        "lemma": "דּוֹר",
+        "translit": "dōr",
+        "overlap": "Both can be used in phrases denoting long stretches of time (e.g., generations upon generations).",
+        "distinction": "Dōr specifically denotes a 'generation' or a cohort of contemporaries, whereas ʿōlām abstracts beyond genealogical cycles.",
+        "typicalUsage": "Historical and legal contexts, as well as communal worship settings.",
+        "implication": "The author likely preferred ʿōlām to transcend concrete genealogical boundaries, pointing toward an abstract, almost overwhelming temporal depth rather than sequential generations.",
+        "ifReplaced": "Using dōr would anchor the concept within historical, generational cycles rather than an abstract, divine implantation of eternity."
+      }
+    ],
+    "examples": [
+      {
+        "ref": "Psalm 90:2",
+        "englishSnippet": "From everlasting to everlasting you are God.",
+        "originalSnippet": "מִן־עוֹלָם וְעַד־עוֹלָם אַתָּה אֵל",
+        "highlightLemma": "עוֹלָם",
+        "note": "Illustrates the standard usage of ʿōlām denoting vast, divine temporal horizons."
+      },
+      {
+        "ref": "Ecclesiastes 1:4",
+        "englishSnippet": "A generation goes, and a generation comes, but the earth remains forever.",
+        "originalSnippet": "וְהָאָרֶץ לְעוֹלָם עֹמָדֶת",
+        "highlightLemma": "לְעוֹלָם",
+        "note": "Demonstrates the contrast between fleeting generations and the enduring stability of creation."
+      }
+    ],
+    "generatedAt": "2026-12-02T16:51:30.596Z"
+  }
+}

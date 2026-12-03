@@ -8,7 +8,7 @@ const STORAGE_KEY = "wtw:settings";
 const EVENT = "wtw:settings:change";
 
 const DEFAULT_SETTINGS: Settings = {
-  aiSynthesisEnabled: true,
+  aiSynthesisEnabled: false,
 };
 
 function read(): Settings {

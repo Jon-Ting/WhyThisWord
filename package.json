@@ -9,6 +9,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "validate:lexicon": "node scripts/validate-lexical-data.js",
+    "pregenerate": "bun scripts/pregenerate-analyses.ts",
     "format": "prettier --write ."
   },
   "dependencies": {

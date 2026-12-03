@@ -16,10 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import booksIndex from "@/lib/corpus/data/books.json";
-import { getChapterVerseCount, MAX_PASSAGE_SPAN } from "@/lib/corpus";
+import { getChapterVerseCount, MAX_PASSAGE_SPAN, parsePassageRef } from "@/lib/corpus";
 
 interface BcvSelectorProps {
-  onGo?: (url: string) => void;
+  /** Receives the bare passage reference, e.g. "john-1:1-3". */
+  onGo?: (ref: string) => void;
+  initialRef?: string;
 }
 
 interface BookMetadata {
@@ -43,17 +45,30 @@ function sanitizeVerse(value: string, max: number | null): number | undefined {
   return Math.max(1, num);
 }
 
-export function BcvSelector({ onGo }: BcvSelectorProps) {
+export function BcvSelector({ onGo, initialRef }: BcvSelectorProps) {
   const [bookId, setBookId] = useState<string>("");
   const [startChapter, setStartChapter] = useState<string>("");
   const [startVerse, setStartVerse] = useState("");
   const [endChapter, setEndChapter] = useState<string>("");
   const [endVerse, setEndVerse] = useState("");
+  const [showRange, setShowRange] = useState(false);
   const [startMaxVerse, setStartMaxVerse] = useState<number | null>(null);
   const [endMaxVerse, setEndMaxVerse] = useState<number | null>(null);
 
   const books = booksIndex as BookMetadata[];
   const selectedBook = books.find((b) => b.id === bookId);
+
+  useEffect(() => {
+    if (!initialRef) return;
+    const parsed = parsePassageRef(initialRef);
+    if (!parsed) return;
+    setBookId(parsed.bookId);
+    setStartChapter(String(parsed.startChapter));
+    setStartVerse(parsed.startVerse ? String(parsed.startVerse) : "");
+    setEndChapter(parsed.endChapter ? String(parsed.endChapter) : String(parsed.startChapter));
+    setEndVerse(parsed.endVerse ? String(parsed.endVerse) : "");
+    setShowRange(parsed.startVerse !== undefined || parsed.endChapter !== undefined);
+  }, [initialRef]);
 
   const chapterOptions = selectedBook
     ? Array.from({ length: selectedBook.chaptersCount }, (_, i) => i + 1)
@@ -102,7 +117,7 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
     };
   }, [selectedBook, endChapter]);
 
-  const targetUrl = useMemo(() => {
+  const targetRef = useMemo(() => {
     if (!selectedBook || !startChapter) return "";
 
     const sCh = parseInt(startChapter, 10);
@@ -113,31 +128,31 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
     // Full chapter
     if (sV === undefined) {
       if (eCh !== undefined && eCh !== sCh) {
-        return `/reader/${selectedBook.id}-${sCh}:1-${eCh}:`;
+        return `${selectedBook.id}-${sCh}:1-${eCh}:`;
       }
-      return `/reader/${selectedBook.id}-${sCh}`;
+      return `${selectedBook.id}-${sCh}`;
     }
 
     // Single verse
     if ((eCh === undefined || eCh === sCh) && eV === undefined) {
-      return `/reader/${selectedBook.id}-${sCh}:${sV}`;
+      return `${selectedBook.id}-${sCh}:${sV}`;
     }
 
     // Same-chapter range
     if (eCh === undefined || eCh === sCh) {
       if (eV !== undefined && eV < sV) {
-        return `/reader/${selectedBook.id}-${sCh}:${sV}`;
+        return `${selectedBook.id}-${sCh}:${sV}`;
       }
-      return `/reader/${selectedBook.id}-${sCh}:${sV}-${eV}`;
+      return `${selectedBook.id}-${sCh}:${sV}-${eV}`;
     }
 
     // Cross-chapter range with end verse
     if (eV !== undefined) {
-      return `/reader/${selectedBook.id}-${sCh}:${sV}-${eCh}:${eV}`;
+      return `${selectedBook.id}-${sCh}:${sV}-${eCh}:${eV}`;
     }
 
     // Cross-chapter range without end verse
-    return `/reader/${selectedBook.id}-${sCh}:${sV}-${eCh}:`;
+    return `${selectedBook.id}-${sCh}:${sV}-${eCh}:`;
   }, [selectedBook, startChapter, startVerse, endChapter, endVerse, startMaxVerse, endMaxVerse]);
 
   const labelText = useMemo(() => {
@@ -195,7 +210,7 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
   const otBooks = books.filter((b) => b.testament === "OT");
   const ntBooks = books.filter((b) => b.testament === "NT");
 
-  const canGo = Boolean(targetUrl);
+  const canGo = Boolean(targetRef);
 
   return (
     <div className="space-y-3">
@@ -238,13 +253,15 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
         </SelectContent>
       </Select>
 
-      <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+      <div className={cn("grid gap-x-2 gap-y-1", showRange ? "grid-cols-2" : "grid-cols-1")}>
         <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-          From chapter
+          Chapter
         </span>
-        <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-          To chapter
-        </span>
+        {showRange && (
+          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            To chapter
+          </span>
+        )}
         <Select
           value={startChapter}
           onValueChange={(value) => {
@@ -268,97 +285,111 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
           </SelectContent>
         </Select>
 
-        <Select
-          value={endChapter}
-          onValueChange={(value) => {
-            console.log(`[BCV] End chapter selected: ${value}`);
-            setEndChapter(value);
-            setEndVerse("");
-          }}
-          disabled={!startChapter}
-        >
-          <SelectTrigger className="w-full text-sm">
-            <SelectValue placeholder="Same" />
-          </SelectTrigger>
-          <SelectContent className="max-h-60">
-            {endChapterOptions.map((c) => (
-              <SelectItem key={c} value={String(c)}>
-                Ch {c}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div>
-        <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-            From verse
-          </span>
-          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-            To verse
-          </span>
-          <Input
-            type="number"
-            min={1}
-            max={startMaxVerse ?? undefined}
-            placeholder="All"
-            aria-label="Start verse"
-            className={cn(
-              "h-9 text-sm",
-              startVerseError && "border-destructive focus-visible:ring-destructive",
-            )}
-            aria-invalid={startVerseError ? "true" : "false"}
-            value={startVerse}
-            onKeyDown={(e) => {
-              if ([".", "-", "+", "e", "E"].includes(e.key)) {
-                e.preventDefault();
-              }
-            }}
-            onChange={(e) => {
-              const val = e.target.value.replace(/[^0-9]/g, "");
-              console.log(`[BCV] Start verse input: "${val}"`);
-              setStartVerse(val);
-              if (!val.trim()) setEndVerse("");
+        {showRange && (
+          <Select
+            value={endChapter}
+            onValueChange={(value) => {
+              console.log(`[BCV] End chapter selected: ${value}`);
+              setEndChapter(value);
+              setEndVerse("");
             }}
             disabled={!startChapter}
-          />
-          <Input
-            type="number"
-            min={1}
-            max={endMaxVerse ?? undefined}
-            placeholder={endChapter !== startChapter ? "All" : "Same"}
-            aria-label="End verse"
-            className={cn(
-              "h-9 text-sm",
-              endVerseError && "border-destructive focus-visible:ring-destructive",
-            )}
-            aria-invalid={endVerseError ? "true" : "false"}
-            value={endVerse}
-            onKeyDown={(e) => {
-              if ([".", "-", "+", "e", "E"].includes(e.key)) {
-                e.preventDefault();
-              }
-            }}
-            onChange={(e) => {
-              const val = e.target.value.replace(/[^0-9]/g, "");
-              console.log(`[BCV] End verse input: "${val}"`);
-              setEndVerse(val);
-            }}
-            disabled={!startChapter}
-          />
-        </div>
-        {(startVerseError || endVerseError) && (
-          <div className="mt-1 grid grid-cols-2 gap-x-2">
-            {startVerseError && <p className="text-xs text-destructive">{startVerseError}</p>}
-            {endVerseError && (
-              <p className={cn("text-xs text-destructive", !startVerseError && "col-start-2")}>
-                {endVerseError}
-              </p>
-            )}
-          </div>
+          >
+            <SelectTrigger className="w-full text-sm">
+              <SelectValue placeholder="Same" />
+            </SelectTrigger>
+            <SelectContent className="max-h-60">
+              {endChapterOptions.map((c) => (
+                <SelectItem key={c} value={String(c)}>
+                  Ch {c}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         )}
       </div>
+
+      {showRange ? (
+        <div>
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              From verse
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              To verse
+            </span>
+            <Input
+              type="number"
+              min={1}
+              max={startMaxVerse ?? undefined}
+              placeholder="All"
+              aria-label="Start verse"
+              className={cn(
+                "h-9 text-sm",
+                startVerseError && "border-destructive focus-visible:ring-destructive",
+              )}
+              aria-invalid={startVerseError ? "true" : "false"}
+              value={startVerse}
+              onKeyDown={(e) => {
+                if ([".", "-", "+", "e", "E"].includes(e.key)) {
+                  e.preventDefault();
+                }
+              }}
+              onChange={(e) => {
+                const val = e.target.value.replace(/[^0-9]/g, "");
+                console.log(`[BCV] Start verse input: "${val}"`);
+                setStartVerse(val);
+                if (!val.trim()) setEndVerse("");
+              }}
+              disabled={!startChapter}
+            />
+            <Input
+              type="number"
+              min={1}
+              max={endMaxVerse ?? undefined}
+              placeholder={endChapter !== startChapter ? "All" : "Same"}
+              aria-label="End verse"
+              className={cn(
+                "h-9 text-sm",
+                endVerseError && "border-destructive focus-visible:ring-destructive",
+              )}
+              aria-invalid={endVerseError ? "true" : "false"}
+              value={endVerse}
+              onKeyDown={(e) => {
+                if ([".", "-", "+", "e", "E"].includes(e.key)) {
+                  e.preventDefault();
+                }
+              }}
+              onChange={(e) => {
+                const val = e.target.value.replace(/[^0-9]/g, "");
+                console.log(`[BCV] End verse input: "${val}"`);
+                setEndVerse(val);
+              }}
+              disabled={!startChapter}
+            />
+          </div>
+          {(startVerseError || endVerseError) && (
+            <div className="mt-1 grid grid-cols-2 gap-x-2">
+              {startVerseError && <p className="text-xs text-destructive">{startVerseError}</p>}
+              {endVerseError && (
+                <p className={cn("text-xs text-destructive", !startVerseError && "col-start-2")}>
+                  {endVerseError}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={!startChapter}
+          onClick={() => setShowRange(true)}
+        >
+          Add verse or range
+        </Button>
+      )}
 
       {startMaxVerse !== null && (
         <p className="text-xs text-muted-foreground">
@@ -375,8 +406,8 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
         onGo ? (
           <Button
             onClick={() => {
-              console.log(`[BCV] Navigate to: ${targetUrl}`);
-              onGo(targetUrl);
+              console.log(`[BCV] Navigate to: ${targetRef}`);
+              onGo(targetRef);
             }}
             className="w-full"
           >
@@ -384,7 +415,9 @@ export function BcvSelector({ onGo }: BcvSelectorProps) {
           </Button>
         ) : (
           <Button asChild className="w-full">
-            <Link to={targetUrl}>Go to {labelText || `${selectedBook?.name} ${startChapter}`}</Link>
+            <Link to="/reader/$ref" params={{ ref: targetRef }}>
+              Go to {labelText || `${selectedBook?.name} ${startChapter}`}
+            </Link>
           </Button>
         )
       ) : (

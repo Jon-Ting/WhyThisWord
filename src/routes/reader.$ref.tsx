@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
   BookOpen,
+  ChevronDown,
   PanelLeftClose,
   PanelRightClose,
   PanelLeftOpen,
@@ -85,38 +86,46 @@ function ReaderPage() {
   const isCompact = useIsCompact();
   const parsedRef = useMemo(() => parsePassageRef(passage.id), [passage.id]);
 
-  const [leftOpen, setLeftOpen] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      return JSON.parse(localStorage.getItem("reader.leftOpen") ?? "true");
-    } catch {
-      return true;
-    }
-  });
-  const [rightOpen, setRightOpen] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return JSON.parse(localStorage.getItem("reader.rightOpen") ?? "false");
-    } catch {
-      return false;
-    }
-  });
+  // Panel state starts from the server-rendered defaults and only reads
+  // localStorage after mount, so the first client render matches the SSR HTML.
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(false);
+  const [panelsHydrated, setPanelsHydrated] = useState(false);
+  const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
 
   useEffect(() => {
+    try {
+      const storedLeft = localStorage.getItem("reader.leftOpen");
+      if (storedLeft !== null) setLeftOpen(JSON.parse(storedLeft));
+    } catch {
+      /* ignore */
+    }
+    try {
+      const storedRight = localStorage.getItem("reader.rightOpen");
+      if (storedRight !== null) setRightOpen(JSON.parse(storedRight));
+    } catch {
+      /* ignore */
+    }
+    setPanelsHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!panelsHydrated) return;
     try {
       localStorage.setItem("reader.rightOpen", JSON.stringify(rightOpen));
     } catch {
       /* ignore */
     }
-  }, [rightOpen]);
+  }, [rightOpen, panelsHydrated]);
 
   useEffect(() => {
+    if (!panelsHydrated) return;
     try {
       localStorage.setItem("reader.leftOpen", JSON.stringify(leftOpen));
     } catch {
       /* ignore */
     }
-  }, [leftOpen]);
+  }, [leftOpen, panelsHydrated]);
 
   // Auto-open the analysis panel when a word is selected
   useEffect(() => {
@@ -148,39 +157,21 @@ function ReaderPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [parsedRef?.startVerse, passage.id]);
 
-  const [selectedWordId, setSelectedWordId] = useState<string | null>(() => {
-    if (typeof window === "undefined") return null;
-    return localStorage.getItem("reader.selectedWordId");
-  });
-
-  useEffect(() => {
-    if (w) {
-      setSelectedWordId(w);
-      localStorage.setItem("reader.selectedWordId", w);
-    }
-  }, [w]);
-
   const selectedTokenAndVerse = useMemo(() => {
-    const tokenId = w ?? selectedWordId;
-    if (!tokenId) return null;
+    if (!w) return null;
     for (const v of passage.verses as Verse[]) {
-      const found = v.tokens.find((t: CorpusToken) => t.id === tokenId);
+      const found = v.tokens.find((t: CorpusToken) => t.id === w);
       if (found) return { token: found, verse: v };
     }
     return null;
-  }, [w, selectedWordId, passage]);
-
-  // Persist the last valid token/verse so the panel keeps showing content
-  // even when navigating to a passage that doesn't contain the selected word.
-  const [lastToken, setLastToken] = useState<CorpusToken | null>(null);
-  const [lastVerse, setLastVerse] = useState<Verse | null>(null);
+  }, [w, passage]);
 
   useEffect(() => {
-    if (selectedTokenAndVerse) {
-      setLastToken(selectedTokenAndVerse.token);
-      setLastVerse(selectedTokenAndVerse.verse);
+    if (w && !selectedTokenAndVerse) {
+      console.warn(`[Reader] Clearing token absent from active passage: ${w}`);
+      navigate({ search: { ...search, w: undefined }, replace: true, resetScroll: false });
     }
-  }, [selectedTokenAndVerse]);
+  }, [navigate, search, selectedTokenAndVerse, w]);
 
   const adjacent = useMemo(() => {
     const adj = getAdjacentChapters(passage.id);
@@ -199,10 +190,6 @@ function ReaderPage() {
   };
   const closePanel = () => {
     console.log("[Reader] Closing analysis panel");
-    setSelectedWordId(null);
-    setLastToken(null);
-    setLastVerse(null);
-    localStorage.removeItem("reader.selectedWordId");
     navigate({ search: { ...search, w: undefined }, replace: true, resetScroll: false });
   };
 
@@ -230,15 +217,36 @@ function ReaderPage() {
               >
                 <PanelLeftClose className="h-4 w-4" />
               </button>
-              <PassagePicker />
+              <PassagePicker activeRef={passage.id} />
             </div>
           </aside>
         )}
 
         <main className="min-w-0 px-6 py-10 md:px-10">
-          <div className="lg:hidden">
-            <PassagePicker />
-            <div className="my-6 h-px bg-border" />
+          <div className="mb-5 lg:hidden">
+            <Sheet open={mobilePickerOpen} onOpenChange={setMobilePickerOpen}>
+              <button
+                type="button"
+                onClick={() => setMobilePickerOpen(true)}
+                className="inline-flex min-h-10 w-full items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-accent"
+                aria-label={`Change passage, currently ${passage.ref}`}
+              >
+                <span className="truncate">{passage.ref} · Change passage</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+              </button>
+              <SheetContent side="left" className="w-[min(24rem,92vw)] overflow-y-auto p-6">
+                <SheetTitle>Change passage</SheetTitle>
+                <SheetDescription>
+                  Select a book, chapter, verse, or recent passage.
+                </SheetDescription>
+                <div className="mt-6">
+                  <PassagePicker
+                    activeRef={passage.id}
+                    onNavigate={() => setMobilePickerOpen(false)}
+                  />
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
 
           {(!leftOpen || !rightOpen) && (
@@ -276,7 +284,12 @@ function ReaderPage() {
               {passage.ref}
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {passage.description}
+              Select a word to ask why the author used it — and what a near-synonym would have
+              changed. Dotted underlines mark words with prepared comparisons.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Original text: {passage.sources.original.label}. English text:{" "}
+              {passage.sources.english.label}.
             </p>
           </header>
 
@@ -284,7 +297,8 @@ function ReaderPage() {
           <div className="mb-10 flex flex-wrap items-center gap-2">
             {adjacent.prev ? (
               <Link
-                to={`/reader/${adjacent.prev.id}`}
+                to="/reader/$ref"
+                params={{ ref: adjacent.prev.id }}
                 className="inline-flex h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -302,7 +316,8 @@ function ReaderPage() {
 
             {isPartial ? (
               <Link
-                to={`/reader/${fullChapterId}`}
+                to="/reader/$ref"
+                params={{ ref: fullChapterId }}
                 search={w ? { w } : undefined}
                 className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
@@ -313,7 +328,8 @@ function ReaderPage() {
 
             {adjacent.next ? (
               <Link
-                to={`/reader/${adjacent.next.id}`}
+                to="/reader/$ref"
+                params={{ ref: adjacent.next.id }}
                 className="inline-flex h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 {adjacent.next.ref}
@@ -346,7 +362,8 @@ function ReaderPage() {
           <div className="mt-14 flex flex-wrap items-center gap-2 border-t border-border pt-8">
             {adjacent.prev ? (
               <Link
-                to={`/reader/${adjacent.prev.id}`}
+                to="/reader/$ref"
+                params={{ ref: adjacent.prev.id }}
                 className="inline-flex h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -364,7 +381,8 @@ function ReaderPage() {
 
             {isPartial ? (
               <Link
-                to={`/reader/${fullChapterId}`}
+                to="/reader/$ref"
+                params={{ ref: fullChapterId }}
                 search={w ? { w } : undefined}
                 className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
@@ -375,7 +393,8 @@ function ReaderPage() {
 
             {adjacent.next ? (
               <Link
-                to={`/reader/${adjacent.next.id}`}
+                to="/reader/$ref"
+                params={{ ref: adjacent.next.id }}
                 className="inline-flex h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 {adjacent.next.ref}
@@ -397,8 +416,8 @@ function ReaderPage() {
           <aside className="hidden border-l border-border/70 lg:block">
             <div className="sticky top-14 h-[calc(100vh-3.5rem)]">
               <WordAnalysisPanel
-                token={lastToken}
-                verse={lastVerse}
+                token={selectedTokenAndVerse?.token ?? null}
+                verse={selectedTokenAndVerse?.verse ?? null}
                 onClose={closePanel}
                 onCollapse={() => setRightOpen(false)}
               />
@@ -411,19 +430,23 @@ function ReaderPage() {
           overlay doesn't cover the desktop right-column panel. */}
       {isCompact ? (
         <Sheet
-          open={!!lastToken}
+          open={!!selectedTokenAndVerse}
           onOpenChange={(open) => {
             if (!open) closePanel();
           }}
         >
-          <SheetContent side="right" className="w-full max-w-md p-0">
+          <SheetContent side="right" className="w-full max-w-md p-0" showCloseButton={false}>
             <VisuallyHidden.Root>
               <SheetTitle>Word analysis</SheetTitle>
               <SheetDescription>
                 Lexical and contrastive notes for the selected Greek word.
               </SheetDescription>
             </VisuallyHidden.Root>
-            <WordAnalysisPanel token={lastToken} verse={lastVerse} onClose={closePanel} />
+            <WordAnalysisPanel
+              token={selectedTokenAndVerse?.token ?? null}
+              verse={selectedTokenAndVerse?.verse ?? null}
+              onClose={closePanel}
+            />
           </SheetContent>
         </Sheet>
       ) : null}
@@ -443,7 +466,8 @@ function NotFound() {
           That reference isn't in the prototype dataset yet, or the URL format is unrecognised.
         </p>
         <Link
-          to="/reader/john-1"
+          to="/reader/$ref"
+          params={{ ref: "john-1" }}
           className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >
           Go to John 1:1
@@ -478,7 +502,10 @@ function ErrorView({ error, reset }: { error: Error; reset: () => void }) {
               Go home
             </Link>
             <Link
-              to={`/reader/${(error as unknown as PassageRangeTooLargeError).bookId}-${(error as unknown as PassageRangeTooLargeError).startChapter}`}
+              to="/reader/$ref"
+              params={{
+                ref: `${(error as unknown as PassageRangeTooLargeError).bookId}-${(error as unknown as PassageRangeTooLargeError).startChapter}`,
+              }}
               className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               Read start chapter

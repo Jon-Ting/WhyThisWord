@@ -1,0 +1,893 @@
+{
+  "id": "malachi-4",
+  "name": "Malachi",
+  "chapter": 4,
+  "verses": [
+    {
+      "ref": "Malachi 4:1",
+      "englishText": "“For, behold, the day comes, it burns as a furnace; and all the proud, and all who work wickedness, will be stubble; and the day that comes will burn them up,” says Yahweh of Armies, “that it shall leave them neither root nor branch.",
+      "tokens": [
+        {
+          "id": "malachi-3-19-0",
+          "surface": "כִּֽי",
+          "lemma": "כִּי",
+          "translit": "kiy",
+          "morph": "Conjunction",
+          "glosses": [],
+          "strongs": "H3588"
+        },
+        {
+          "id": "malachi-3-19-1",
+          "surface": "הִנֵּ֤ה",
+          "lemma": "הִנֵּה",
+          "translit": "hineh",
+          "morph": "Particle demonstrative",
+          "glosses": [],
+          "strongs": "H2009"
+        },
+        {
+          "id": "malachi-3-19-2",
+          "surface": "הַיּוֹם֙",
+          "lemma": "יוֹם",
+          "translit": "hayvom",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H3117"
+        },
+        {
+          "id": "malachi-3-19-3",
+          "surface": "בָּ֔א",
+          "lemma": "בּוֹא",
+          "translit": "ba'",
+          "morph": "Verb Qal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H935"
+        },
+        {
+          "id": "malachi-3-19-4",
+          "surface": "בֹּעֵ֖ר",
+          "lemma": "בָּעַר",
+          "translit": "bo`er",
+          "morph": "Verb Qal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H1197"
+        },
+        {
+          "id": "malachi-3-19-5",
+          "surface": "כַּתַּנּ֑וּר",
+          "lemma": "תַּנּוּר",
+          "translit": "katanvr",
+          "morph": "Preposition definite article + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H8574"
+        },
+        {
+          "id": "malachi-3-19-6",
+          "surface": "וְהָי֨וּ",
+          "lemma": "הָיָה",
+          "translit": "vehayv",
+          "morph": "Conjunction + Verb Qal sequential perfect 3rd person common plural",
+          "glosses": [],
+          "strongs": "H1961"
+        },
+        {
+          "id": "malachi-3-19-7",
+          "surface": "כָל",
+          "lemma": "כֹּל",
+          "translit": "kal",
+          "morph": "Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3605"
+        },
+        {
+          "id": "malachi-3-19-8",
+          "surface": "זֵדִ֜ים",
+          "lemma": "זֵד",
+          "translit": "zediym",
+          "morph": "Adjective adjective masculine plural absolute",
+          "glosses": [],
+          "strongs": "H2086"
+        },
+        {
+          "id": "malachi-3-19-9",
+          "surface": "וְכָל",
+          "lemma": "כֹּל",
+          "translit": "vekal",
+          "morph": "Conjunction + Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3605"
+        },
+        {
+          "id": "malachi-3-19-10",
+          "surface": "עֹשֵׂ֤ה",
+          "lemma": "עָשָׂה",
+          "translit": "`osheh",
+          "morph": "Verb Qal participle active masculine singular construct",
+          "glosses": [],
+          "strongs": "H6213"
+        },
+        {
+          "id": "malachi-3-19-11",
+          "surface": "רִשְׁעָה֙",
+          "lemma": "רִשְׁעָה",
+          "translit": "rishe`ah",
+          "morph": "Noun common feminine singular absolute",
+          "glosses": [],
+          "strongs": "H7564"
+        },
+        {
+          "id": "malachi-3-19-12",
+          "surface": "קַ֔שׁ",
+          "lemma": "קַשׁ",
+          "translit": "qash",
+          "morph": "Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H7179"
+        },
+        {
+          "id": "malachi-3-19-13",
+          "surface": "וְלִהַ֨ט",
+          "lemma": "לָהַט",
+          "translit": "velihat",
+          "morph": "Conjunction + Verb Piel perfect 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H3857"
+        },
+        {
+          "id": "malachi-3-19-14",
+          "surface": "אֹתָ֜ם",
+          "lemma": "אֵת",
+          "translit": "'otam",
+          "morph": "Particle direct object marker + Suffix pronominal 3rd person masculine plural",
+          "glosses": [],
+          "strongs": "H853"
+        },
+        {
+          "id": "malachi-3-19-15",
+          "surface": "הַיּ֣וֹם",
+          "lemma": "יוֹם",
+          "translit": "hayvom",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H3117"
+        },
+        {
+          "id": "malachi-3-19-16",
+          "surface": "הַבָּ֗א",
+          "lemma": "בּוֹא",
+          "translit": "haba'",
+          "morph": "Particle definite article + Verb Qal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H935"
+        },
+        {
+          "id": "malachi-3-19-17",
+          "surface": "אָמַר֙",
+          "lemma": "אָמַר",
+          "translit": "'amar",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H559"
+        },
+        {
+          "id": "malachi-3-19-18",
+          "surface": "יְהוָ֣ה",
+          "lemma": "יְהֹוָה",
+          "translit": "yehvah",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H3068"
+        },
+        {
+          "id": "malachi-3-19-19",
+          "surface": "צְבָא֔וֹת",
+          "lemma": "צָבָא",
+          "translit": "tseba'vot",
+          "morph": "Noun common both plural absolute",
+          "glosses": [],
+          "strongs": "H6635"
+        },
+        {
+          "id": "malachi-3-19-20",
+          "surface": "אֲשֶׁ֛ר",
+          "lemma": "אֲשֶׁר",
+          "translit": "'asher",
+          "morph": "Particle relative",
+          "glosses": [],
+          "strongs": "H834"
+        },
+        {
+          "id": "malachi-3-19-21",
+          "surface": "לֹא",
+          "lemma": "לֹא",
+          "translit": "lo'",
+          "morph": "Particle negative",
+          "glosses": [],
+          "strongs": "H3808"
+        },
+        {
+          "id": "malachi-3-19-22",
+          "surface": "יַעֲזֹ֥ב",
+          "lemma": "עָזַב",
+          "translit": "ya`azob",
+          "morph": "Verb Qal imperfect 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H5800"
+        },
+        {
+          "id": "malachi-3-19-23",
+          "surface": "לָהֶ֖ם",
+          "lemma": "לָהֶ֖ם",
+          "translit": "lahem",
+          "morph": "Preposition + Suffix pronominal 3rd person masculine plural",
+          "glosses": []
+        },
+        {
+          "id": "malachi-3-19-24",
+          "surface": "שֹׁ֥רֶשׁ",
+          "lemma": "שֶׁרֶשׁ",
+          "translit": "shoresh",
+          "morph": "Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H8328"
+        },
+        {
+          "id": "malachi-3-19-25",
+          "surface": "וְעָנָֽף",
+          "lemma": "עָנָף",
+          "translit": "ve`anap",
+          "morph": "Conjunction + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H6057"
+        }
+      ],
+      "language": "hebrew"
+    },
+    {
+      "ref": "Malachi 4:2",
+      "englishText": "But to you who fear my name shall the sun of righteousness arise with healing in its wings. You will go out, and leap like calves of the stall.",
+      "tokens": [
+        {
+          "id": "malachi-3-20-0",
+          "surface": "וְזָרְחָ֨ה",
+          "lemma": "זָרַח",
+          "translit": "vezarechah",
+          "morph": "Conjunction + Verb Qal sequential perfect 3rd person feminine singular",
+          "glosses": [],
+          "strongs": "H2224"
+        },
+        {
+          "id": "malachi-3-20-1",
+          "surface": "לָכֶ֜ם",
+          "lemma": "לָכֶ֜ם",
+          "translit": "lakem",
+          "morph": "Preposition + Suffix pronominal 2nd person masculine plural",
+          "glosses": []
+        },
+        {
+          "id": "malachi-3-20-2",
+          "surface": "יִרְאֵ֤י",
+          "lemma": "יָרֵא",
+          "translit": "yire'ey",
+          "morph": "Adjective adjective masculine plural construct",
+          "glosses": [],
+          "strongs": "H3373"
+        },
+        {
+          "id": "malachi-3-20-3",
+          "surface": "שְׁמִי֙",
+          "lemma": "שֵׁם",
+          "translit": "shemiy",
+          "morph": "Noun common masculine singular construct + Suffix pronominal 1st person common singular",
+          "glosses": [],
+          "strongs": "H8034"
+        },
+        {
+          "id": "malachi-3-20-4",
+          "surface": "שֶׁ֣מֶשׁ",
+          "lemma": "שֶׁמֶשׁ",
+          "translit": "shemesh",
+          "morph": "Noun common both singular construct",
+          "glosses": [],
+          "strongs": "H8121"
+        },
+        {
+          "id": "malachi-3-20-5",
+          "surface": "צְדָקָ֔ה",
+          "lemma": "צְדָקָה",
+          "translit": "tsedaqah",
+          "morph": "Noun common feminine singular absolute",
+          "glosses": [],
+          "strongs": "H6666"
+        },
+        {
+          "id": "malachi-3-20-6",
+          "surface": "וּמַרְפֵּ֖א",
+          "lemma": "מַרְפֵּא",
+          "translit": "vmarepe'",
+          "morph": "Conjunction + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H4832"
+        },
+        {
+          "id": "malachi-3-20-7",
+          "surface": "בִּכְנָפֶ֑יהָ",
+          "lemma": "כָּנָף",
+          "translit": "bikenapeyha",
+          "morph": "Preposition + Noun common feminine dual construct + Suffix pronominal 3rd person feminine singular",
+          "glosses": [],
+          "strongs": "H3671"
+        },
+        {
+          "id": "malachi-3-20-8",
+          "surface": "וִֽיצָאתֶ֥ם",
+          "lemma": "יָצָא",
+          "translit": "viytsa'tem",
+          "morph": "Conjunction + Verb Qal sequential perfect 2nd person masculine plural",
+          "glosses": [],
+          "strongs": "H3318"
+        },
+        {
+          "id": "malachi-3-20-9",
+          "surface": "וּפִשְׁתֶּ֖ם",
+          "lemma": "פּוּשׁ",
+          "translit": "vpishetem",
+          "morph": "Conjunction + Verb Qal sequential perfect 2nd person masculine plural",
+          "glosses": [],
+          "strongs": "H6335"
+        },
+        {
+          "id": "malachi-3-20-10",
+          "surface": "כְּעֶגְלֵ֥י",
+          "lemma": "עֵגֶל",
+          "translit": "ke`egeley",
+          "morph": "Preposition + Noun common masculine plural construct",
+          "glosses": [],
+          "strongs": "H5695"
+        },
+        {
+          "id": "malachi-3-20-11",
+          "surface": "מַרְבֵּֽק",
+          "lemma": "מַרְבֵּק",
+          "translit": "marebeq",
+          "morph": "Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H4770"
+        }
+      ],
+      "language": "hebrew"
+    },
+    {
+      "ref": "Malachi 4:3",
+      "englishText": "You shall tread down the wicked; for they will be ashes under the soles of your feet in the day that I make,” says Yahweh of Armies.  ",
+      "tokens": [
+        {
+          "id": "malachi-3-21-0",
+          "surface": "וְעַסּוֹתֶ֣ם",
+          "lemma": "עָסַס",
+          "translit": "ve`asvotem",
+          "morph": "Conjunction + Verb Qal sequential perfect 2nd person masculine plural",
+          "glosses": [],
+          "strongs": "H6072"
+        },
+        {
+          "id": "malachi-3-21-1",
+          "surface": "רְשָׁעִ֔ים",
+          "lemma": "רָשָׁע",
+          "translit": "resha`iym",
+          "morph": "Adjective adjective masculine plural absolute",
+          "glosses": [],
+          "strongs": "H7563"
+        },
+        {
+          "id": "malachi-3-21-2",
+          "surface": "כִּֽי",
+          "lemma": "כִּי",
+          "translit": "kiy",
+          "morph": "Conjunction",
+          "glosses": [],
+          "strongs": "H3588"
+        },
+        {
+          "id": "malachi-3-21-3",
+          "surface": "יִהְי֣וּ",
+          "lemma": "הָיָה",
+          "translit": "yiheyv",
+          "morph": "Verb Qal imperfect 3rd person masculine plural",
+          "glosses": [],
+          "strongs": "H1961"
+        },
+        {
+          "id": "malachi-3-21-4",
+          "surface": "אֵ֔פֶר",
+          "lemma": "אֵפֶר",
+          "translit": "'eper",
+          "morph": "Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H665"
+        },
+        {
+          "id": "malachi-3-21-5",
+          "surface": "תַּ֖חַת",
+          "lemma": "תַּחַת",
+          "translit": "tachat",
+          "morph": "Preposition",
+          "glosses": [],
+          "strongs": "H8478"
+        },
+        {
+          "id": "malachi-3-21-6",
+          "surface": "כַּפּ֣וֹת",
+          "lemma": "כַּף",
+          "translit": "kapvot",
+          "morph": "Noun common feminine plural construct",
+          "glosses": [],
+          "strongs": "H3709"
+        },
+        {
+          "id": "malachi-3-21-7",
+          "surface": "רַגְלֵיכֶ֑ם",
+          "lemma": "רֶגֶל",
+          "translit": "rageleykem",
+          "morph": "Noun common feminine dual construct + Suffix pronominal 2nd person masculine plural",
+          "glosses": [],
+          "strongs": "H7272"
+        },
+        {
+          "id": "malachi-3-21-8",
+          "surface": "בַּיּוֹם֙",
+          "lemma": "יוֹם",
+          "translit": "bayvom",
+          "morph": "Preposition definite article + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H3117"
+        },
+        {
+          "id": "malachi-3-21-9",
+          "surface": "אֲשֶׁ֣ר",
+          "lemma": "אֲשֶׁר",
+          "translit": "'asher",
+          "morph": "Particle relative",
+          "glosses": [],
+          "strongs": "H834"
+        },
+        {
+          "id": "malachi-3-21-10",
+          "surface": "אֲנִ֣י",
+          "lemma": "אֲנִי",
+          "translit": "'aniy",
+          "morph": "Pronoun personal 1st person common singular",
+          "glosses": [],
+          "strongs": "H589"
+        },
+        {
+          "id": "malachi-3-21-11",
+          "surface": "עֹשֶׂ֔ה",
+          "lemma": "עָשָׂה",
+          "translit": "`osheh",
+          "morph": "Verb Qal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H6213"
+        },
+        {
+          "id": "malachi-3-21-12",
+          "surface": "אָמַ֖ר",
+          "lemma": "אָמַר",
+          "translit": "'amar",
+          "morph": "Verb Qal perfect 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H559"
+        },
+        {
+          "id": "malachi-3-21-13",
+          "surface": "יְהוָ֥ה",
+          "lemma": "יְהֹוָה",
+          "translit": "yehvah",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H3068"
+        },
+        {
+          "id": "malachi-3-21-14",
+          "surface": "צְבָאֽוֹת",
+          "lemma": "צָבָא",
+          "translit": "tseba'vot",
+          "morph": "Noun common both plural absolute",
+          "glosses": [],
+          "strongs": "H6635"
+        }
+      ],
+      "language": "hebrew"
+    },
+    {
+      "ref": "Malachi 4:4",
+      "englishText": "  “Remember the law of Moses my servant, which I commanded to him in Horeb for all Israel, even statutes and ordinances.",
+      "tokens": [
+        {
+          "id": "malachi-3-22-0",
+          "surface": "זִכְר֕וּ",
+          "lemma": "זָכַר",
+          "translit": "zikerv",
+          "morph": "Verb Qal imperative 2nd person masculine plural",
+          "glosses": [],
+          "strongs": "H2142"
+        },
+        {
+          "id": "malachi-3-22-1",
+          "surface": "תּוֹרַ֖ת",
+          "lemma": "תּוֹרָה",
+          "translit": "tvorat",
+          "morph": "Noun common feminine singular construct",
+          "glosses": [],
+          "strongs": "H8451"
+        },
+        {
+          "id": "malachi-3-22-2",
+          "surface": "מֹשֶׁ֣ה",
+          "lemma": "מֹשֶׁה",
+          "translit": "mosheh",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H4872"
+        },
+        {
+          "id": "malachi-3-22-3",
+          "surface": "עַבְדִּ֑י",
+          "lemma": "עֶבֶד",
+          "translit": "`abediy",
+          "morph": "Noun common masculine singular construct + Suffix pronominal 1st person common singular",
+          "glosses": [],
+          "strongs": "H5650"
+        },
+        {
+          "id": "malachi-3-22-4",
+          "surface": "אֲשֶׁר֩",
+          "lemma": "אֲשֶׁר",
+          "translit": "'asher",
+          "morph": "Particle relative",
+          "glosses": [],
+          "strongs": "H834"
+        },
+        {
+          "id": "malachi-3-22-5",
+          "surface": "צִוִּ֨יתִי",
+          "lemma": "צָוָה",
+          "translit": "tsiviytiy",
+          "morph": "Verb Piel perfect 1st person common singular",
+          "glosses": [],
+          "strongs": "H6680"
+        },
+        {
+          "id": "malachi-3-22-6",
+          "surface": "אוֹת֤וֹ",
+          "lemma": "אֵת",
+          "translit": "'votvo",
+          "morph": "Particle direct object marker + Suffix pronominal 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H853"
+        },
+        {
+          "id": "malachi-3-22-7",
+          "surface": "בְחֹרֵב֙",
+          "lemma": "חֹרֵב",
+          "translit": "bechoreb",
+          "morph": "Preposition + Noun proper",
+          "glosses": [],
+          "strongs": "H2722"
+        },
+        {
+          "id": "malachi-3-22-8",
+          "surface": "עַל",
+          "lemma": "עַל",
+          "translit": "`al",
+          "morph": "Preposition",
+          "glosses": [],
+          "strongs": "H5921"
+        },
+        {
+          "id": "malachi-3-22-9",
+          "surface": "כָּל",
+          "lemma": "כֹּל",
+          "translit": "kal",
+          "morph": "Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3605"
+        },
+        {
+          "id": "malachi-3-22-10",
+          "surface": "יִשְׂרָאֵ֔ל",
+          "lemma": "יִשְׂרָאֵל",
+          "translit": "yishera'el",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H3478"
+        },
+        {
+          "id": "malachi-3-22-11",
+          "surface": "חֻקִּ֖ים",
+          "lemma": "חֹק",
+          "translit": "chuqiym",
+          "morph": "Noun common masculine plural absolute",
+          "glosses": [],
+          "strongs": "H2706"
+        },
+        {
+          "id": "malachi-3-22-12",
+          "surface": "וּמִשְׁפָּטִֽים",
+          "lemma": "מִשְׁפָּט",
+          "translit": "vmishepatiym",
+          "morph": "Conjunction + Noun common masculine plural absolute",
+          "glosses": [],
+          "strongs": "H4941"
+        }
+      ],
+      "language": "hebrew"
+    },
+    {
+      "ref": "Malachi 4:5",
+      "englishText": "Behold, I will send you Elijah the prophet before the great and terrible day of Yahweh comes.",
+      "tokens": [
+        {
+          "id": "malachi-3-23-0",
+          "surface": "הִנֵּ֤ה",
+          "lemma": "הִנֵּה",
+          "translit": "hineh",
+          "morph": "Particle demonstrative",
+          "glosses": [],
+          "strongs": "H2009"
+        },
+        {
+          "id": "malachi-3-23-1",
+          "surface": "אָֽנֹכִי֙",
+          "lemma": "אָנֹכִי",
+          "translit": "'anokiy",
+          "morph": "Pronoun personal 1st person common singular",
+          "glosses": [],
+          "strongs": "H595"
+        },
+        {
+          "id": "malachi-3-23-2",
+          "surface": "שֹׁלֵ֣חַ",
+          "lemma": "שָׁלַח",
+          "translit": "sholecha",
+          "morph": "Verb Qal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H7971"
+        },
+        {
+          "id": "malachi-3-23-3",
+          "surface": "לָכֶ֔ם",
+          "lemma": "לָכֶ֔ם",
+          "translit": "lakem",
+          "morph": "Preposition + Suffix pronominal 2nd person masculine plural",
+          "glosses": []
+        },
+        {
+          "id": "malachi-3-23-4",
+          "surface": "אֵ֖ת",
+          "lemma": "אֵת",
+          "translit": "'et",
+          "morph": "Particle direct object marker",
+          "glosses": [],
+          "strongs": "H853"
+        },
+        {
+          "id": "malachi-3-23-5",
+          "surface": "אֵלִיָּ֣ה",
+          "lemma": "אֵלִיָּה",
+          "translit": "'eliyah",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H452"
+        },
+        {
+          "id": "malachi-3-23-6",
+          "surface": "הַנָּבִ֑יא",
+          "lemma": "נָבִיא",
+          "translit": "hanabiy'",
+          "morph": "Particle definite article + Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H5030"
+        },
+        {
+          "id": "malachi-3-23-7",
+          "surface": "לִפְנֵ֗י",
+          "lemma": "פָּנִים",
+          "translit": "lipeney",
+          "morph": "Preposition + Noun common both plural construct",
+          "glosses": [],
+          "strongs": "H6440"
+        },
+        {
+          "id": "malachi-3-23-8",
+          "surface": "בּ֚וֹא",
+          "lemma": "בּוֹא",
+          "translit": "bvo'",
+          "morph": "Verb Qal infinitive construct",
+          "glosses": [],
+          "strongs": "H935"
+        },
+        {
+          "id": "malachi-3-23-9",
+          "surface": "י֣וֹם",
+          "lemma": "יוֹם",
+          "translit": "yvom",
+          "morph": "Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3117"
+        },
+        {
+          "id": "malachi-3-23-10",
+          "surface": "יְהוָ֔ה",
+          "lemma": "יְהֹוָה",
+          "translit": "yehvah",
+          "morph": "Noun proper",
+          "glosses": [],
+          "strongs": "H3068"
+        },
+        {
+          "id": "malachi-3-23-11",
+          "surface": "הַגָּד֖וֹל",
+          "lemma": "גָּדוֹל",
+          "translit": "hagadvol",
+          "morph": "Particle definite article + Adjective adjective masculine singular absolute",
+          "glosses": [],
+          "strongs": "H1419"
+        },
+        {
+          "id": "malachi-3-23-12",
+          "surface": "וְהַנּוֹרָֽא",
+          "lemma": "יָרֵא",
+          "translit": "vehanvora'",
+          "morph": "Conjunction + Particle definite article + Verb Niphal participle active masculine singular absolute",
+          "glosses": [],
+          "strongs": "H3372"
+        }
+      ],
+      "language": "hebrew"
+    },
+    {
+      "ref": "Malachi 4:6",
+      "englishText": "He will turn the hearts of the fathers to the children, and the hearts of the children to their fathers, lest I come and strike the earth with a curse.”    ",
+      "tokens": [
+        {
+          "id": "malachi-3-24-0",
+          "surface": "וְהֵשִׁ֤יב",
+          "lemma": "שׁוּב",
+          "translit": "veheshiyb",
+          "morph": "Conjunction + Verb Hiphil sequential perfect 3rd person masculine singular",
+          "glosses": [],
+          "strongs": "H7725"
+        },
+        {
+          "id": "malachi-3-24-1",
+          "surface": "לֵב",
+          "lemma": "לֵב",
+          "translit": "leb",
+          "morph": "Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3820"
+        },
+        {
+          "id": "malachi-3-24-2",
+          "surface": "אָבוֹת֙",
+          "lemma": "אָב",
+          "translit": "'abvot",
+          "morph": "Noun common masculine plural absolute",
+          "glosses": [],
+          "strongs": "H1"
+        },
+        {
+          "id": "malachi-3-24-3",
+          "surface": "עַל",
+          "lemma": "עַל",
+          "translit": "`al",
+          "morph": "Preposition",
+          "glosses": [],
+          "strongs": "H5921"
+        },
+        {
+          "id": "malachi-3-24-4",
+          "surface": "בָּנִ֔ים",
+          "lemma": "בֵּן",
+          "translit": "baniym",
+          "morph": "Noun common masculine plural absolute",
+          "glosses": [],
+          "strongs": "H1121"
+        },
+        {
+          "id": "malachi-3-24-5",
+          "surface": "וְלֵ֥ב",
+          "lemma": "לֵב",
+          "translit": "veleb",
+          "morph": "Conjunction + Noun common masculine singular construct",
+          "glosses": [],
+          "strongs": "H3820"
+        },
+        {
+          "id": "malachi-3-24-6",
+          "surface": "בָּנִ֖ים",
+          "lemma": "בֵּן",
+          "translit": "baniym",
+          "morph": "Noun common masculine plural absolute",
+          "glosses": [],
+          "strongs": "H1121"
+        },
+        {
+          "id": "malachi-3-24-7",
+          "surface": "עַל",
+          "lemma": "עַל",
+          "translit": "`al",
+          "morph": "Preposition",
+          "glosses": [],
+          "strongs": "H5921"
+        },
+        {
+          "id": "malachi-3-24-8",
+          "surface": "אֲבוֹתָ֑ם",
+          "lemma": "אָב",
+          "translit": "'abvotam",
+          "morph": "Noun common masculine plural construct + Suffix pronominal 3rd person masculine plural",
+          "glosses": [],
+          "strongs": "H1"
+        },
+        {
+          "id": "malachi-3-24-9",
+          "surface": "פֶּן",
+          "lemma": "פֵּן",
+          "translit": "pen",
+          "morph": "Conjunction",
+          "glosses": [],
+          "strongs": "H6435"
+        },
+        {
+          "id": "malachi-3-24-10",
+          "surface": "אָב֕וֹא",
+          "lemma": "בּוֹא",
+          "translit": "'abvo'",
+          "morph": "Verb Qal imperfect 1st person common singular",
+          "glosses": [],
+          "strongs": "H935"
+        },
+        {
+          "id": "malachi-3-24-11",
+          "surface": "וְהִכֵּיתִ֥י",
+          "lemma": "נָכָה",
+          "translit": "vehikeytiy",
+          "morph": "Conjunction + Verb Hiphil sequential perfect 1st person common singular",
+          "glosses": [],
+          "strongs": "H5221"
+        },
+        {
+          "id": "malachi-3-24-12",
+          "surface": "אֶת",
+          "lemma": "אֵת",
+          "translit": "'et",
+          "morph": "Particle direct object marker",
+          "glosses": [],
+          "strongs": "H853"
+        },
+        {
+          "id": "malachi-3-24-13",
+          "surface": "הָאָ֖רֶץ",
+          "lemma": "אֶרֶץ",
+          "translit": "ha'arets",
+          "morph": "Particle definite article + Noun common both singular absolute",
+          "glosses": [],
+          "strongs": "H776"
+        },
+        {
+          "id": "malachi-3-24-14",
+          "surface": "חֵֽרֶם",
+          "lemma": "חֵרֶם",
+          "translit": "cherem",
+          "morph": "Noun common masculine singular absolute",
+          "glosses": [],
+          "strongs": "H2764"
+        }
+      ],
+      "language": "hebrew"
+    }
+  ],
+  "language": "hebrew"
+}
