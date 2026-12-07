@@ -8,6 +8,7 @@ import type { WordAnchor } from "./mock/anchors";
 import type { AnalysisProvenance, Passage, PassageSources, Verse, WordAnalysis } from "./types";
 import { findNeighboursByLemma } from "./louw-nida";
 import { findExamplesInCorpus } from "./concordance";
+import { fetchCorpusJson } from "./fetch-data";
 
 export { findNeighboursByLemma } from "./louw-nida";
 export { findExamplesInCorpus } from "./concordance";
@@ -396,10 +397,10 @@ export async function getChapterVerseCount(
   const folder = bookMetadata.testament.toLowerCase();
 
   try {
-    const chapterData = await import(`./data/${folder}/${bookId}/${chapterNum}.json`).then(
-      (m) => m.default || m,
+    const chapterData = await fetchCorpusJson<{ verses: Verse[] }>(
+      `${folder}/${bookId}/${chapterNum}.json`,
     );
-    const count = (chapterData.verses as Verse[]).length;
+    const count = chapterData.verses.length;
     console.log(`[Passage] ${bookId} ${chapterNum} has ${count} verses`);
     return count;
   } catch (err) {
@@ -436,8 +437,8 @@ async function loadSingleChapter(
   const folder = bookMetadata.testament.toLowerCase();
 
   try {
-    const chapterData = await import(`./data/${folder}/${bookId}/${chapterNum}.json`).then(
-      (m) => m.default || m,
+    const chapterData = await fetchCorpusJson<{ name: string; verses: Verse[] }>(
+      `${folder}/${bookId}/${chapterNum}.json`,
     );
 
     let verses: Verse[] = chapterData.verses;
@@ -534,7 +535,7 @@ async function loadMultiChapterRange(
   const chapterPromises: Promise<unknown>[] = [];
   for (let ch = startChapter; ch <= endChapter; ch++) {
     chapterPromises.push(
-      import(`./data/${folder}/${bookId}/${ch}.json`).then((m) => m.default || m).catch(() => null),
+      fetchCorpusJson<{ verses: Verse[] }>(`${folder}/${bookId}/${ch}.json`).catch(() => null),
     );
   }
 
@@ -700,23 +701,20 @@ export async function getWordAnalysis(
   // 4. Fall back to standard dictionary definition (Abbott-Smith / Strong's)
   console.log(`[Analysis] Falling back to lexicon for ${normalizedLemma}`);
   try {
-    const lexicon = (await import("./data/lexicon.json").then((m) => m.default || m)) as Record<
-      string,
-      unknown
-    >;
+    const lexicon = await fetchCorpusJson<Record<string, unknown>>("lexicon.json");
     const cleanLemma = normalizedLemma.toLowerCase();
-    const fallback = lexicon[cleanLemma] as Omit<WordAnalysis, "provenance">;
+    const fallback = lexicon[cleanLemma] as (WordAnalysis & { strongs?: string }) | undefined;
 
     if (fallback) {
       console.log(`[Analysis] Lexicon HIT for ${normalizedLemma}`);
-      const result = { ...fallback };
+      const result = { ...fallback } as WordAnalysis & { strongs?: string };
 
       // Inject Louw-Nida domains
       if (result.strongs) {
         try {
-          const lnData = (await import("./data/louw-nida.json").then((m) => m.default || m)) as {
+          const lnData = await fetchCorpusJson<{
             strongToLn: Record<string, string[]>;
-          };
+          }>("louw-nida.json");
           const domainNames = (await import("./data/louw-nida-domains.json").then(
             (m) => m.default || m,
           )) as Record<string, string>;
