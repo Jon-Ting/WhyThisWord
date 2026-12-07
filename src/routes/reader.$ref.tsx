@@ -1,5 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
@@ -46,7 +45,7 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/reader/$ref")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: searchSchema,
   loader: async ({ params }) => {
     console.log(`[Reader] Loading passage for slug: ${params.ref}`);
     const passage = await getPassage(params.ref);
@@ -477,9 +476,10 @@ function NotFound() {
   );
 }
 
-function ErrorView({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorView({ error, reset }: ErrorComponentProps) {
   console.error(error);
-  const isRangeTooLarge = error.name === "PassageRangeTooLargeError";
+  const err = error instanceof Error ? error : new Error(String(error));
+  const isRangeTooLarge = err.name === "PassageRangeTooLargeError";
 
   return (
     <div className="min-h-screen bg-background">
@@ -490,7 +490,7 @@ function ErrorView({ error, reset }: { error: Error; reset: () => void }) {
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {isRangeTooLarge
-            ? error.message
+            ? err.message
             : "An unexpected error occurred while loading this passage. Please try again."}
         </p>
         {isRangeTooLarge ? (
@@ -504,7 +504,7 @@ function ErrorView({ error, reset }: { error: Error; reset: () => void }) {
             <Link
               to="/reader/$ref"
               params={{
-                ref: `${(error as unknown as PassageRangeTooLargeError).bookId}-${(error as unknown as PassageRangeTooLargeError).startChapter}`,
+                ref: `${(err as unknown as PassageRangeTooLargeError).bookId}-${(err as unknown as PassageRangeTooLargeError).startChapter}`,
               }}
               className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
