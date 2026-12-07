@@ -38,7 +38,7 @@ Remaining:
 
 1. Wire `parseReference()` from `src/lib/corpus/index.ts` into the search input of `src/components/passage-picker.tsx`, which currently only browses dropdowns. Typed references link straight to the passage; lemma and gloss queries return concordance results.
 2. `src/components/compare-workspace.tsx` — two-lemma comparison matrix (meaning and overlap, lexical distinctions, frequency, concordance snippets) built on `listWordsWithComparisons()`.
-3. Index size: `public/corpus/index/lemma-refs.json` is ~13 MB, not the ~1.5 MB the original design assumed, so it cannot be loaded eagerly on the client. Split it into testament or first-letter chunks, or move lookups server-side. `byGloss` also holds no Hebrew because OT tokens have empty `glosses` (see [ot-plan.md](./ot-plan.md)).
+3. Index size: `public/corpus/index/lemma-refs.json` is ~13 MB, not the ~1.5 MB the original design assumed, so it cannot be loaded eagerly on the client. Split it into testament or first-letter chunks, or move lookups server-side. Gloss search also has no Hebrew coverage because OT tokens have empty `glosses` (see [ot-plan.md](./ot-plan.md)).
 
 ## Phase 5 — Accounts and study features (not started)
 

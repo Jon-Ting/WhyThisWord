@@ -1,4 +1,21 @@
-import { getWordAnalysis } from "../src/lib/corpus/index";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+// At runtime the corpus is fetched from /corpus, which a CLI script has no
+// origin for. Serve those requests straight from public/corpus instead.
+const CORPUS_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/corpus");
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  if (href.startsWith("/corpus/")) {
+    const body = await readFile(path.join(CORPUS_ROOT, href.slice("/corpus/".length)), "utf-8");
+    return new Response(body, { headers: { "content-type": "application/json" } });
+  }
+  return realFetch(input, init);
+}) as typeof fetch;
+
+const { getWordAnalysis } = await import("../src/lib/corpus/index");
 
 async function test() {
   console.log("--------------------------------------------------");
