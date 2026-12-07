@@ -38,7 +38,7 @@ Optional local data tasks: `bun scripts/build-lemma-index.js` rebuilds the conco
 
 - `src/components/` — `verse-reader.tsx` (token rendering, RTL), `word-analysis-panel.tsx` (lexical and contrastive panel), `passage-picker.tsx` and `bcv-selector.tsx` (navigation), `site-chrome.tsx`, and `ui/` primitives.
 - `src/hooks/` — `use-settings.tsx` (AI toggle and reader prefs), `use-recent-passages.tsx`, `use-mobile.tsx`.
-- `src/lib/corpus/` — `types.ts` (data contracts), `index.ts` (lookup, `getWordAnalysis`, `parseReference`, comparison list), `data/` (the small synchronous indexes: `books.json`, `analyses-seed.json`, `louw-nida-domains.json`); chapter JSON, `lexicon.json` and the concordance index are served from `public/corpus/`, `mock/` (curated analyses, anchors, sample passages).
+- `src/lib/corpus/` — `types.ts` (data contracts), `index.ts` (lookup, `getWordAnalysis`, `parseReference`, comparison list), `data/` (the small synchronous indexes: `books.json`, `analyses-seed.json`, `louw-nida-domains.json`) and `mock/` (curated analyses, anchors, sample passages). Chapter JSON, `lexicon.json` and the concordance index are served from `public/corpus/`.
 - `src/lib/analysis/` — `gemini.ts`, `cache.ts`, `server-functions.ts`; `ai.ts` and `embeddings.ts` are unwired stubs.
 - `src/routes/` — `index`, `reader.$ref`, `words`, `about`, `__root`.
 - `src/server.ts`, `src/start.ts`, `src/router.tsx` — entry points and middleware.

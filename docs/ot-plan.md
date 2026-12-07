@@ -11,7 +11,7 @@ The Hebrew/Aramaic corpus is ingested. This page records what the pipeline produ
 
 ## Known data gaps
 
-1. **Empty glosses.** All 306,514 OT tokens have an empty `glosses` array, versus full coverage for the NT. This is why the search index has no Hebrew `byGloss` entries and why an OT interlinear cannot ship yet.
+1. **Empty glosses.** All 306,514 OT tokens have an empty `glosses` array, versus full coverage for the NT. This is why gloss search has no Hebrew coverage and why an OT interlinear cannot ship yet.
 2. **Missing English.** 180 OT verses render `[English translation missing]`, versus two in the NT.
 3. **Aramaic boundaries.** Daniel 2 parses as 46 Aramaic and 3 Hebrew verses; verify the split at 2:4b against the source.
 4. **Morphology wording.** Summaries are generated mechanically; review construct chains and poetry (Psalms, prophets) before presenting them as scholarship.
