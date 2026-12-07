@@ -3,8 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const lexiconPath = path.join(root, "src/lib/corpus/data/lexicon.json");
-const johnPath = path.join(root, "src/lib/corpus/data/nt/john/1.json");
+const lexiconPath = path.join(root, "public/corpus/lexicon.json");
+const johnPath = path.join(root, "public/corpus/nt/john/1.json");
 const placeholderPatterns = [
   /^from\s/i,
   /^apparently\b/i,

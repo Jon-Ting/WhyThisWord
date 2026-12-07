@@ -32,7 +32,7 @@ Unlike interlinears or dogmatic commentaries, the tool surfaces contrastive sema
 - **Build and deploy:** Vite + Wrangler (Cloudflare Pages)
 - **Language:** TypeScript, ESM, Zod for route search-param validation
 - **AI:** Google Gemini
-- **Data:** static JSON chapters, `lexicon.json`, `lemma-search-index.json`, Louw-Nida domain data
+- **Data:** static JSON chapters and `lexicon.json` under `public/corpus/`, the `lemma-refs.json` concordance index, Louw-Nida domain data
 
 ## Bottlenecks
 

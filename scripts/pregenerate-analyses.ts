@@ -66,7 +66,7 @@ interface ChapterVerse {
 async function loadVerse(target: Target): Promise<ChapterVerse & { language: string }> {
   const file = path.join(
     process.cwd(),
-    `src/lib/corpus/data/${target.testament}/${target.book}/${target.chapter}.json`,
+    `public/corpus/${target.testament}/${target.book}/${target.chapter}.json`,
   );
   const chapter = JSON.parse(await fs.readFile(file, "utf-8")) as { verses: ChapterVerse[] };
 

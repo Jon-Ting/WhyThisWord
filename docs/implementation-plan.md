@@ -32,13 +32,13 @@ Remaining:
 
 ## Phase 4 — Search and compare (partly shipped)
 
-Shipped: `scripts/ingest-ot.ts`, `scripts/build-index.ts`, and the lemma browser in `src/routes/words.tsx`.
+Shipped: `scripts/ingest-ot.ts`, the lemma index builder (`scripts/build-lemma-index.js` after the static-corpus move), and the lemma browser in `src/routes/words.tsx`.
 
 Remaining:
 
 1. Wire `parseReference()` from `src/lib/corpus/index.ts` into the search input of `src/components/passage-picker.tsx`, which currently only browses dropdowns. Typed references link straight to the passage; lemma and gloss queries return concordance results.
 2. `src/components/compare-workspace.tsx` — two-lemma comparison matrix (meaning and overlap, lexical distinctions, frequency, concordance snippets) built on `listWordsWithComparisons()`.
-3. Index size: `lemma-search-index.json` is 12.9 MB, not the ~1.5 MB the original design assumed, so it cannot be loaded eagerly on the client. Split it into testament or first-letter chunks, or move lookups server-side. `byGloss` also holds no Hebrew because OT tokens have empty `glosses` (see [ot-plan.md](./ot-plan.md)).
+3. Index size: `public/corpus/index/lemma-refs.json` is ~13 MB, not the ~1.5 MB the original design assumed, so it cannot be loaded eagerly on the client. Split it into testament or first-letter chunks, or move lookups server-side. `byGloss` also holds no Hebrew because OT tokens have empty `glosses` (see [ot-plan.md](./ot-plan.md)).
 
 ## Phase 5 — Accounts and study features (not started)
 
@@ -49,6 +49,6 @@ Remaining:
 ## Verification
 
 - `bun run build` must pass. `bunx tsc --noEmit` covers `src/` only, because `tsconfig.json` excludes `scripts/`; run script changes explicitly.
-- `bun scripts/build-index.ts` regenerates the index; confirm it covers 66 books.
+- `bun scripts/build-lemma-index.js` regenerates the index; confirm it covers 66 books.
 - `bun scripts/verify-analysis.ts` runs the Greek-only analysis checks and has a live Gemini branch. It still passes `greekText` where the context expects `sourceText`; fix that while adding Hebrew cases.
 - Manual checks: customizer, RTL and interlinear rendering, concordance search, and the compare workspace at 390×844 and 1440×1200.

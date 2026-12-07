@@ -10,10 +10,10 @@ For engineering detail on what remains, see [implementation-plan.md](./implement
 
 ## Where the project stands
 
-- **Corpus:** all 66 books are ingested — 27 NT books and 39 OT books from MorphHB/BHS, including the Aramaic sections of Daniel and Ezra. Chapters load lazily from `src/lib/corpus/data/`.
+- **Corpus:** all 66 books are ingested — 27 NT books and 39 OT books from MorphHB/BHS, including the Aramaic sections of Daniel and Ezra. Chapters load lazily from `public/corpus/` as static assets.
 - **Reader:** clickable tokens, selection synced to the URL (`?w=token-id`), Greek LTR and Hebrew RTL with per-language fonts, and passages of up to 10 consecutive chapters.
 - **Analysis panel:** morphology, transliteration, glosses, Louw-Nida domains (NT), a lexicon fallback, curated contrastive neighbours for roughly two dozen lemmas, plus prepared seed entries and cached AI-generated neighbours.
-- **Search:** `src/routes/words.tsx` browses the lemmas that have comparisons; a prebuilt concordance index lives at `src/lib/corpus/data/lemma-search-index.json`.
+- **Search:** `src/routes/words.tsx` browses the lemmas that have comparisons; a prebuilt concordance index lives at `public/corpus/index/lemma-refs.json`.
 - **Not built yet:** reader customizer, pronunciation audio, two-lemma compare workspace, typed reference/concordance search, accounts and study persistence.
 
 ## Phases
