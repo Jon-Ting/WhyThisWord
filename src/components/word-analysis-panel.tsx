@@ -371,8 +371,12 @@ function LexicalDetails({
           <dd className="font-serif italic">{analysis.translit}</dd>
           <dt className="text-muted-foreground">Morphology</dt>
           <dd>{analysis.morphSummary}</dd>
-          <dt className="text-muted-foreground">Glosses</dt>
-          <dd className="text-foreground">{analysis.glosses.join(" · ")}</dd>
+          {analysis.glosses.length > 0 ? (
+            <>
+              <dt className="text-muted-foreground">Glosses</dt>
+              <dd className="text-foreground">{analysis.glosses.join(" · ")}</dd>
+            </>
+          ) : null}
           <dt className="text-muted-foreground">Pronunciation</dt>
           <dd className="font-mono text-xs text-muted-foreground">{analysis.pronunciation}</dd>
           {analysis.domains && analysis.domains.length > 0 ? (
@@ -383,7 +387,7 @@ function LexicalDetails({
               </dd>
             </>
           ) : null}
-          {analysis.frequency !== undefined ? (
+          {analysis.frequency !== undefined && analysis.frequency > 0 ? (
             <>
               <dt className="text-muted-foreground">Frequency</dt>
               <dd className="text-xs">
