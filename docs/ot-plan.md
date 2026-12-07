@@ -18,7 +18,7 @@ The Hebrew/Aramaic corpus is ingested. This page records what the pipeline produ
 
 ## Remaining work
 
-- Populate `glosses` during ingestion, then rerun `bun scripts/build-index.ts` so `byGloss` covers Hebrew.
+- Populate `glosses` during ingestion. The concordance index (`bun scripts/build-lemma-index.js`) keys on lemmas only, so a gloss-level index is still needed for Hebrew.
 - Backfill the 180 missing English verses.
 - Only then build the Hebrew interlinear and pronunciation features described in Phase 3 of the implementation plan.
 
