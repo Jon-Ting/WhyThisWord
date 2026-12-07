@@ -1,4 +1,5 @@
 import { fetchCorpusJson } from "./fetch-data";
+import { lookupLexicon } from "./lexicon-lookup";
 
 /**
  * Minimum cosine overlap between the two words' Louw-Nida domain sets.
@@ -27,10 +28,7 @@ export async function findNeighboursByLemma(lemma: string): Promise<string[]> {
     }>("louw-nida.json");
 
     // 1. Get Strong's number for the lemma
-    // Lexicon keys are lowercased
-    const word = (lexicon[normalizedLemma] || lexicon[normalizedLemma.toLowerCase()]) as {
-      strongs?: string;
-    };
+    const word = lookupLexicon<{ strongs?: string }>(lexicon, normalizedLemma);
     if (!word || !word.strongs) {
       console.warn(`No Strong's number found for lemma: ${normalizedLemma}`);
       return [];
