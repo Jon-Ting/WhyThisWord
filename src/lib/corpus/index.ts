@@ -8,6 +8,7 @@ import type { WordAnchor } from "./mock/anchors";
 import type { AnalysisProvenance, Passage, PassageSources, Verse, WordAnalysis } from "./types";
 import { findNeighboursByLemma } from "./louw-nida";
 import { findExamplesInCorpus } from "./concordance";
+import { lookupLexicon } from "./lexicon-lookup";
 import { fetchCorpusJson } from "./fetch-data";
 
 export { findNeighboursByLemma } from "./louw-nida";
@@ -702,8 +703,7 @@ export async function getWordAnalysis(
   console.log(`[Analysis] Falling back to lexicon for ${normalizedLemma}`);
   try {
     const lexicon = await fetchCorpusJson<Record<string, unknown>>("lexicon.json");
-    const cleanLemma = normalizedLemma.toLowerCase();
-    const fallback = lexicon[cleanLemma] as (WordAnalysis & { strongs?: string }) | undefined;
+    const fallback = lookupLexicon<WordAnalysis & { strongs?: string }>(lexicon, normalizedLemma);
 
     if (fallback) {
       console.log(`[Analysis] Lexicon HIT for ${normalizedLemma}`);
@@ -737,9 +737,7 @@ export async function getWordAnalysis(
       if (!result.neighbours || result.neighbours.length === 0) {
         const lnLemmas = await findNeighboursByLemma(normalizedLemma);
         result.neighbours = lnLemmas.slice(0, 5).map((l) => {
-          const entry = (lexicon[l] || lexicon[l.toLowerCase()]) as
-            | { translit?: string; shortDef?: string }
-            | undefined;
+          const entry = lookupLexicon<{ translit?: string; shortDef?: string }>(lexicon, l);
           return {
             lemma: l,
             translit: entry?.translit || l,
