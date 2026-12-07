@@ -1,5 +1,6 @@
 # Cache
 .cache/
+.codegraph/
 
 # Secrets
 .env
@@ -48,3 +49,6 @@ dist-ssr
 
 # Lockfile (Bun is the package manager of record)
 package-lock.json
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

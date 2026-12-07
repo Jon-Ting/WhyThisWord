@@ -1,5 +1,3 @@
-import { analyses } from "./mock/analyses";
-
 /**
  * Minimum cosine overlap between the two words' Louw-Nida domain sets.
  *
