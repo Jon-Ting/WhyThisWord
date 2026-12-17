@@ -488,8 +488,7 @@ export const hebrewAnalyses: Record<string, CuratedWordAnalysis> = {
           "חָכַם and its cognates dominate Proverbs. יָדַע appears everywhere, including narrative and law.",
         implication:
           "The knowledge the prophets and psalmists prize is framed with יָדַע, which suggests it is relational before it is technical.",
-        ifReplaced:
-          "חָכַם would make the claim about skill in living rather than about knowing God.",
+        ifReplaced: "חָכַם would make the claim about skill in living rather than about knowing God.",
       },
     ],
     examples: [
@@ -524,8 +523,7 @@ export const hebrewAnalyses: Record<string, CuratedWordAnalysis> = {
         overlap: "Both describe calm.",
         distinction:
           "שֶׁקֶט is quiet, stillness, the absence of disturbance (Isa. 30:15). שָׁלוֹם is positive wholeness, not merely stillness.",
-        typicalUsage:
-          "שֶׁקֶט is rare and poetic. שָׁלוֹם appears in greetings, treaties, and blessings.",
+        typicalUsage: "שֶׁקֶט is rare and poetic. שָׁלוֹם appears in greetings, treaties, and blessings.",
         implication:
           "The priestly blessing asks for שָׁלוֹם, not merely for calm: it asks that Israel be set whole.",
         ifReplaced: "'וְיָשֵׂם לְךָ שֶׁקֶט' would promise quiet rather than well-being.",
@@ -683,8 +681,7 @@ export const hebrewAnalyses: Record<string, CuratedWordAnalysis> = {
         overlap: "Both concern something dedicated to God.",
         distinction:
           "חֵרֶם is devotion to destruction, the thing irrevocably given over. קָדוֹשׁ is dedication that preserves and separates.",
-        typicalUsage:
-          "חֵרֶם appears in conquest and vow texts (Josh. 6–7); קָדוֹשׁ in worship and law.",
+        typicalUsage: "חֵרֶם appears in conquest and vow texts (Josh. 6–7); קָדוֹשׁ in worship and law.",
         implication:
           "The two show that 'set apart for God' can mean either blessing or judgement depending on what is set apart.",
         ifReplaced: "חֵרֶם would turn the vision's praise into a sentence of destruction.",

@@ -49,8 +49,7 @@ export async function getCachedAnalysis(
 
   // 2. Check Cloudflare KV if bound
   const envCache = env?.WHY_THIS_WORD_CACHE as
-    | { get: (key: string) => Promise<string | null> }
-    | undefined;
+    { get: (key: string) => Promise<string | null> } | undefined;
   const globalCache = (
     globalThis as unknown as {
       WHY_THIS_WORD_CACHE?: { get: (key: string) => Promise<string | null> };
@@ -94,8 +93,7 @@ export async function setCachedAnalysis(
 
   // 2. Save to Cloudflare KV if bound
   const envCache = env?.WHY_THIS_WORD_CACHE as
-    | { put: (key: string, value: string) => Promise<void> }
-    | undefined;
+    { put: (key: string, value: string) => Promise<void> } | undefined;
   const globalCache = (
     globalThis as unknown as {
       WHY_THIS_WORD_CACHE?: { put: (key: string, value: string) => Promise<void> };
